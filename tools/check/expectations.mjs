@@ -17,7 +17,7 @@ const SELECTORS = {
   'head-neck/': { selector: 'canvas' },
   'blood-vessels/': { selector: '.tab-bar button', min: 2 },
   'good-luck/': { selector: 'canvas' },
-  'good-night/': { selector: '.star', min: 20 },
+  'good-night/': { selector: 'html[data-sky="lit"]' },
   'cv/': { selector: '#root *', min: 20 },
   'ent-roadmap/': { selector: '#root *', min: 20 },
   'song/': { selector: '#root *', min: 20 },

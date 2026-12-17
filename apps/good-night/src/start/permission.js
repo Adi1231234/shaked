@@ -1,35 +1,32 @@
 // iPhones (iOS 13+) only share the gyroscope after a tap and a yes. When that
-// gate exists, a soft "tap here" covers the scene; the tap asks, and the
-// cover fades away whatever the answer. Everywhere else nothing is shown.
+// gate exists, the waiting star and "לחצי עליי" cover the sky; the tap asks,
+// and the cover fades away whatever the answer (a refusal just leaves the
+// sky drifting on its own). Everywhere else nothing is shown.
 
 export const needsPermission = () =>
   typeof DeviceOrientationEvent !== 'undefined'
   && typeof DeviceOrientationEvent.requestPermission === 'function';
 
-const FADE_MS = 900;
+const FADE_MS = 700;
 
-async function ask() {
+function ask() {
   try {
-    return (await DeviceOrientationEvent.requestPermission()) === 'granted';
+    return DeviceOrientationEvent.requestPermission().catch(() => 'denied');
   } catch {
-    return false; // refused or unavailable: the scene drifts on its own instead
+    return Promise.resolve('denied');
   }
 }
 
-/** Shows the cover and resolves with whether tilt was allowed. */
+/** Shows the cover; resolves the moment she taps it. */
 export function offerStart(cover) {
   cover.hidden = false;
   return new Promise((resolve) => {
-    cover.addEventListener('click', async () => {
-      const asking = ask(); // must start inside the tap, before any await
+    cover.addEventListener('click', () => {
+      ask(); // must start inside the tap itself; the answer needs no waiting for
       cover.disabled = true;
-      const fade = cover.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: FADE_MS,
-        easing: 'ease-out',
-        fill: 'forwards',
-      });
-      fade.finished.then(() => cover.remove());
-      resolve(await asking);
+      cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE_MS, easing: 'ease-out', fill: 'forwards' })
+        .finished.then(() => cover.remove());
+      resolve();
     }, { once: true });
   });
 }
