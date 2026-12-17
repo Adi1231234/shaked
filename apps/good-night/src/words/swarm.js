@@ -11,7 +11,7 @@ import { advance, createFlights, fly } from './flight.js';
 import { createJostle, kick, stepJostle } from './jostle.js';
 
 const SKY = { size: 1, bright: 0.32 };
-const WORD = { size: 1.7, bright: 1 };
+const WORD = { size: 1.6, bright: 1 };
 // The words are written on a gently curved sheet: its ends bend away from
 // her, so a tilt swings them in depth. Per-star scatter stays tiny, or the
 // strokes blur as soon as the view moves.

@@ -2,7 +2,7 @@
 // its pixels: the shape the stars will fill. In portrait "לילה טוב" sits on
 // the first line and her name, a little larger, on the second; in landscape
 // it is one line. Also reports which line a given height belongs to, so the
-// stars can arrive in reading order.
+// stars can arrive in reading order, and where the words end.
 
 import { FONT, cssFont } from './font.js';
 
@@ -48,5 +48,5 @@ export function inkPhrase(phrase, { width, height }) {
   });
 
   const lineOf = (py) => Math.max(0, breaks.findIndex((b) => py < b));
-  return { image: ctx.getImageData(0, 0, w, h), lineOf, lines: lines.length };
+  return { image: ctx.getImageData(0, 0, w, h), lineOf, lines: lines.length, bottom: y };
 }

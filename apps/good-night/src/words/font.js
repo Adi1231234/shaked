@@ -3,7 +3,7 @@
 // stars wait for it (but never longer than a few seconds: a slow network
 // gets the phone's own Hebrew face rather than an empty sky).
 
-export const FONT = { family: 'Bellefair', weight: 400, lineHeight: 1.05 };
+export const FONT = { family: 'Heebo', weight: 300, lineHeight: 1.12 };
 
 const WAIT_MS = 3500;
 

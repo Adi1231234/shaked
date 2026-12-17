@@ -13,7 +13,7 @@
   --night: #030409;
   --starlight: #fff0db;
   --glow: rgba(255, 210, 150, 0.55);
-  --face: 'Bellefair', 'Times New Roman', serif; /* keep in step with words/font.js */
+  --face: 'Heebo', 'Arial Hebrew', sans-serif; /* keep in step with words/font.js */
 }
 
 html,
@@ -29,6 +29,7 @@ body {
   inset: 0;
   color: var(--starlight);
   font-family: var(--face);
+  font-weight: 300; /* the one weight index.html loads */
   -webkit-tap-highlight-color: transparent;
   -webkit-touch-callout: none;
   -webkit-user-select: none;
@@ -65,7 +66,6 @@ body {
   clip-path: none;
   padding: 0 8vw;
   font-size: clamp(2.4rem, 13vw, 6rem);
-  font-weight: 400;
   text-align: center;
   white-space: normal;
   text-shadow: 0 0 28px var(--glow);
