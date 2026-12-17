@@ -1,5 +1,5 @@
 /* The page itself: one fixed screen, no scrolling, no zoom bounce, and the
-   night sky behind everything. */
+   canvas the whole sky is drawn on. */
 
 *,
 *::before,
@@ -9,35 +9,64 @@
   box-sizing: border-box;
 }
 
+:root {
+  --night: #030409;
+  --starlight: #fff0db;
+  --glow: rgba(255, 210, 150, 0.55);
+  --face: 'Bellefair', 'Times New Roman', serif; /* keep in step with words/font.js */
+}
+
 html,
 body {
   height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
-  background: #050716;
+  background: var(--night);
 }
 
 body {
   position: fixed;
   inset: 0;
-  height: 100dvh;
-  color: #fff5e4;
-  font-family: 'Frank Ruhl Libre', 'David', 'Times New Roman', serif;
+  color: var(--starlight);
+  font-family: var(--face);
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
   -webkit-text-size-adjust: 100%;
 }
 
-/* Deep at the zenith, a dusky violet lower down, and a faint warm glow on
-   the horizon as if the town beyond the hills is still awake. */
 .sky {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* The line the stars are writing, for screen readers. Seen only when there
+   is no WebGL to write it with stars. */
+.phrase {
+  position: fixed;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  background:
-    radial-gradient(130% 55% at 50% 108%, rgba(255, 160, 130, 0.22), transparent 62%),
-    radial-gradient(90% 55% at 18% 8%, rgba(120, 110, 210, 0.16), transparent 70%),
-    linear-gradient(180deg, #050716 0%, #0a1030 38%, #191b48 72%, #33284f 100%);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+[data-sky='plain'] .phrase {
+  inset: 0;
+  width: auto;
+  height: auto;
+  display: grid;
+  place-items: center;
+  clip-path: none;
+  padding: 0 8vw;
+  font-size: clamp(2.4rem, 13vw, 6rem);
+  font-weight: 400;
+  text-align: center;
+  white-space: normal;
+  text-shadow: 0 0 28px var(--glow);
 }
