@@ -99,6 +99,16 @@ export const projects = [
     href: 'head-neck/',
     accent: '#ffc25c',
   },
+  {
+    id: 'dead-sea-run',
+    created: '2026-12-18',
+    title: 'בדרך לים המלח',
+    exam: 'מירוץ ים המלח · עם זוהר',
+    blurb: 'ספירה לאחור לזינוק. את וזוהר רצות בכל יום עוד קטע בכביש מהמדבר אל קו הסיום על החוף.',
+    kind: 'site',
+    href: 'dead-sea-run/',
+    accent: '#ff4d6d',
+  },
 ];
 
 export const kindLabels = {
