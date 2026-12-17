@@ -10,12 +10,15 @@
 //   10 km (B)        09:45
 // They run the half marathon, so the countdown is to 06:45.
 
-// How each of them looks, drawn from her photo, so the photo head sits on a
-// body that matches: Shaked has a long dark braid, Zohar long loose wavy hair.
+// How each of them looks, so her real head sits on a body that matches:
+// Shaked has a long dark braid, Zohar long loose wavy hair. Skin, hair and
+// neck width are measured from her photo just above where it is cut, so the
+// photo joins the drawn neck and hair without a seam.
 const LOOKS = {
   braid: {
-    skin: '#ebb995',
-    hair: '#1d1718',
+    skin: '#ae785e',
+    neck: 11.7,
+    hair: '#15120f',
     hairStyle: 'braid',
     shirt: '#ffffff',
     sleeves: true,
@@ -23,8 +26,9 @@ const LOOKS = {
     leggings: true,
   },
   wavy: {
-    skin: '#f2caa8',
-    hair: '#5b3926',
+    skin: '#c8865d',
+    neck: 13.7,
+    hair: '#42271a',
     hairStyle: 'long',
     shirt: '#fbf7f0',
     sleeves: false,
@@ -50,11 +54,11 @@ export const config = {
     distance: 'חצי מרתון',
   },
 
-  // `photo` is a tight face crop inside public/; null draws the face instead.
-  // `accent` colours her name tag, photo ring, bib and neckline.
+  // `photo` is a cutout of her head inside public/ (see the README); null
+  // draws the face instead. `accent` colours her name tag, bib and neckline.
   runners: [
-    { id: 'shaked', name: 'שקד', photo: 'runners/shaked.jpg', ...LOOKS.braid, shoes: '#ff5d73', accent: '#ff5d73' },
-    { id: 'zohar', name: 'זוהר', photo: 'runners/zohar.jpg', ...LOOKS.wavy, shoes: '#2ec4b6', accent: '#2ec4b6' },
+    { id: 'shaked', name: 'שקד', photo: 'runners/shaked.webp', ...LOOKS.braid, shoes: '#ff5d73', accent: '#ff5d73' },
+    { id: 'zohar', name: 'זוהר', photo: 'runners/zohar.webp', ...LOOKS.wavy, shoes: '#2ec4b6', accent: '#2ec4b6' },
   ],
 
   from: 'עדי',

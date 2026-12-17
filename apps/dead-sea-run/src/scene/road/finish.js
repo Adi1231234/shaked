@@ -9,11 +9,13 @@ import { shape } from '../shapes.js';
 import { paint } from '../tint.js';
 import { label } from './markers.js';
 import { ribbon } from './ribbon.js';
+import { PAIR_REACH } from '../../runners/lanes.js';
 import { ROAD_WIDTH } from './road.js';
 
 const COLUMNS = 8;
 const ALONG = 0.007; // how much of the road the chequered strip covers
-const POST = ROAD_WIDTH / 2 + 8;
+// the pillars stand clear of the road and of the two of them side by side
+const POST = Math.max(ROAD_WIDTH / 2, PAIR_REACH) + 8;
 
 function chequers(road) {
   const rows = [road.finish - ALONG, road.finish - ALONG / 2, road.finish];
@@ -54,7 +56,7 @@ function tape(a, b) {
   const drop = 40 * a.scale;
   const line = (d, className) =>
     el('path', { d, class: `tape ${className}`, fill: 'none', stroke: '#ff2e55', 'stroke-width': 3 * a.scale, 'stroke-linecap': 'round' });
-  const hang = (x, y, toward) => `M${x},${y} Q${x + toward * 0.15},${y + drop * 0.6} ${x + toward * 0.22},${y + drop}`;
+  const hang = (x, y, toward) => `M${x},${y} Q${x + toward * 0.08},${y + drop * 0.6} ${x + toward * 0.12},${y + drop}`;
   return [
     line(`M${ax},${ay} Q${(ax + bx) / 2},${(ay + by) / 2 + 10 * a.scale} ${bx},${by}`, 'tape--whole'),
     line(hang(ax, ay, bx - ax), 'tape--broken'),

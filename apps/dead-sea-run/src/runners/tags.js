@@ -1,0 +1,42 @@
+// Name tags above their heads. A tag grows when she is far up the road so
+// her name stays readable, and the two tags lean apart, each to her own
+// side, just as far as they need to never cover each other.
+
+import { el } from '../lib/svg.js';
+
+// Where the tag's pointer ends, just above the top of her head or hair.
+const TIP = -112;
+// How far a tag leans out when there is room, in body units.
+const LEAN = 14;
+// Space kept between the two tags, in scene units.
+const GAP = 6;
+
+export function nameTag(runner) {
+  const width = 22 + runner.name.length * 9;
+  const pointer = el('path', { fill: runner.accent });
+  const node = el('g', { class: 'runner__tag' }, [
+    el('rect', { x: -width / 2, y: TIP - 26, width, height: 20, rx: 10, fill: runner.accent }),
+    pointer,
+    el('text', { y: TIP - 11.5, 'text-anchor': 'middle', class: 'runner__name' }, [runner.name]),
+  ]);
+  return { node, pointer, half: width / 2 };
+}
+
+/** Grows the tag by `k` from its tip and slides it `shift` sideways, still pointing at her head. */
+function setTag(tag, k, shift) {
+  tag.node.setAttribute('transform', `translate(${shift.toFixed(2)} ${TIP}) scale(${k.toFixed(3)}) translate(0 ${-TIP})`);
+  const tip = (-shift / k).toFixed(2);
+  tag.pointer.setAttribute('d', `M-4,${TIP - 6.5} L${tip},${TIP} L4,${TIP - 6.5} Z`);
+}
+
+/**
+ * Places both tags. Each entry: {tag, x, s, k}: her x in the scene, her
+ * scale (scene units per body unit) and how much her tag is grown.
+ */
+export function placeTags([left, right]) {
+  const span = ({ tag, k, s }) => tag.half * k * s;
+  const needed = span(left) + span(right) + GAP - (right.x - left.x);
+  const lean = Math.max(LEAN, needed / (left.s + right.s));
+  setTag(left.tag, left.k, -lean);
+  setTag(right.tag, right.k, lean);
+}

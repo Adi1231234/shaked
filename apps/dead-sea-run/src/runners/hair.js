@@ -1,45 +1,64 @@
-// Hair, drawn to match each of them, in up to three layers: what falls behind
-// the shoulders, what frames the face, and a braid over the shoulder.
-// The back and the braid stay when a photo replaces the face, so the photo
-// sits on the same silhouette.
+// Hair, drawn to match each of them, in two layers: what frames a drawn face,
+// and what falls below the neck onto her shoulders. The second layer stays
+// when her photo replaces the face, and starts exactly where the hair in the
+// photo is cut off, so the real hair carries on into the drawn hair.
 
+import { mixColor } from '../lib/math.js';
 import { el } from '../lib/svg.js';
 
 const STYLES = {
-  // long, loose and wavy, falling behind the shoulders
+  // Zohar: long, loose and wavy, falling over both shoulders
   long: {
-    back: 'M-14,-94 C-23,-84 -21,-70 -23,-56 C-20,-52 -17,-57 -14,-53 C-11,-57 -8,-54 -5,-58 ' +
-      'L5,-58 C8,-54 11,-57 14,-53 C17,-57 20,-52 23,-56 C21,-70 23,-84 14,-94 Z',
     front: 'M-14,-80 C-16,-100 16,-100 14,-80 C14,-76 14,-73 13,-70 C11,-76 9,-85 2,-89 ' +
       'L0,-87.5 L-2,-89 C-9,-85 -11,-76 -13,-70 C-14,-73 -14,-76 -14,-80 Z',
+    // each lock starts as wide as the hair in her photo where it is cut off
+    locks: [
+      'M-20.3,-76 C-22.5,-70 -19,-66 -21.5,-61 C-23,-58 -20,-55 -18.5,-54.5 C-19.5,-57 -17.5,-58 -16,-56 ' +
+        'C-15.5,-58.5 -13,-58.5 -12.5,-56.5 C-12,-60 -9.5,-61 -9.8,-63 C-9.5,-67 -6.8,-70 -6.8,-76 Z',
+      'M7,-76 C7,-70 9.5,-67 9.2,-63 C9,-61 11,-60 11.5,-58 C12.5,-59.5 14.5,-59 15,-57.5 ' +
+        'C16.5,-59 17.5,-60.5 16.5,-63 C15.5,-66 17,-70 15,-76 Z',
+    ],
+    // a few strands, so the drawn hair has some of the texture of the real hair above it
+    strands: [
+      ['M-16.5,-74 C-17.5,-69 -15,-64 -17,-58.5', 0.22],
+      ['M-11,-74 C-11.5,-69 -10,-65 -11.5,-60', -0.3],
+      ['M11.5,-74 C11.5,-70 13,-66 12.5,-61', 0.22],
+    ],
   },
-  // pulled back with a middle part into one long braid
+  // Shaked: pulled back with a middle part into one long braid
   braid: {
     front: 'M-14,-83 C-16,-100 16,-100 14,-83 C10,-88 3,-90.5 0,-88.5 C-3,-90.5 -10,-88 -14,-83 Z',
     braid: true,
   },
 };
 
-const path = (d, color) => el('path', { d, fill: color });
+// Where the braid hangs from (her right shoulder, the viewer's left), for
+// the gait to swing it.
+export const BRAID_PIVOT = [-7.5, -74];
 
-export const hairBack = (runner) => (STYLES[runner.hairStyle].back ? [path(STYLES[runner.hairStyle].back, runner.hair)] : []);
+const path = (d, color) => el('path', { d, fill: color });
 
 export const hairFront = (runner) => path(STYLES[runner.hairStyle].front, runner.hair);
 
-/** The braid over her shoulder, which swings as she runs (see gait.js). */
-export function braid(runner) {
-  if (!STYLES[runner.hairStyle].braid) return [];
-  const links = [-72, -66.5, -61, -55.5].map((y, i) =>
-    el('ellipse', { cx: 10 - (i % 2) * 1.2, cy: y, rx: 3.4, ry: 3.6, fill: runner.hair, stroke: '#00000040', 'stroke-width': 0.6 }),
+function braid(runner) {
+  const links = [-71, -65.5, -60, -54.5].map((y, i) =>
+    el('ellipse', { cx: -7.5 - i * 1.1 - (i % 2) * 0.8, cy: y, rx: 2.9, ry: 3.4, fill: runner.hair, stroke: '#00000040', 'stroke-width': 0.6 }),
   );
-  return [
-    el('g', { class: 'runner__tail' }, [
-      ...links,
-      el('rect', { x: 8, y: -52.5, width: 4, height: 2.2, rx: 1, fill: runner.accent }),
-      el('path', { d: 'M11,-50.5 L12.5,-46 L8,-46 L9.5,-50.5 Z', fill: runner.hair }),
-    ]),
-  ];
+  return el('g', { class: 'runner__tail' }, [
+    ...links,
+    el('rect', { x: -13.2, y: -51.5, width: 4, height: 2.2, rx: 1, fill: runner.accent }),
+    el('path', { d: 'M-10,-49.5 L-9,-45 L-13.5,-45 L-12.5,-49.5 Z', fill: runner.hair }),
+  ]);
 }
 
-// Where the braid hangs from, for the gait to swing it.
-export const BRAID_PIVOT = [10, -76];
+/** The hair below her neck: the braid over her shoulder, or loose locks. */
+export function hairDown(runner) {
+  const style = STYLES[runner.hairStyle];
+  if (style.braid) return [braid(runner)];
+  // positive: a lighter strand, negative: a darker one
+  const strand = ([d, tone]) => el('path', {
+    d, fill: 'none', 'stroke-width': 1.1, 'stroke-linecap': 'round', opacity: 0.8,
+    stroke: mixColor(runner.hair, tone > 0 ? '#ffffff' : '#000000', Math.abs(tone)),
+  });
+  return [...style.locks.map((d) => path(d, runner.hair)), ...style.strands.map(strand)];
+}
