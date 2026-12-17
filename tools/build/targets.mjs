@@ -10,6 +10,7 @@ export const bundled = [
   { workspace: '@shaked/cv', out: 'cv' },
   { workspace: '@shaked/ent-roadmap', out: 'ent-roadmap' },
   { workspace: '@shaked/song', out: 'song' },
+  { workspace: '@shaked/dead-sea-run', out: 'dead-sea-run' },
 ];
 
 export const staticSites = [

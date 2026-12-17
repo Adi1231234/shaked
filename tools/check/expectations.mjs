@@ -20,6 +20,7 @@ const SELECTORS = {
   'cv/': { selector: '#root *', min: 20 },
   'ent-roadmap/': { selector: '#root *', min: 20 },
   'song/': { selector: '#root *', min: 20 },
+  'dead-sea-run/': { selector: '.runner', min: 2 },
 };
 
 export function routes() {

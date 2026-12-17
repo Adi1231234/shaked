@@ -1,0 +1,97 @@
+/* The landscape: the opening camera move and the things that drift. */
+
+.layer {
+  transition: transform 2s var(--ease);
+}
+
+html:not(.is-ready) .layer {
+  transform: translateY(calc(var(--depth) * 90px));
+}
+
+.sign-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #5b3b2a;
+}
+
+.finish-text {
+  font-size: 17px;
+  font-weight: 900;
+  fill: #ffffff;
+}
+
+/* The tape is whole until the gun goes; after that they have run through it. */
+.tape--broken,
+[data-phase='running'] .tape--whole,
+[data-phase='done'] .tape--whole {
+  display: none;
+}
+
+[data-phase='running'] .tape--broken,
+[data-phase='done'] .tape--broken {
+  display: inline;
+}
+
+.stars--0 { animation: twinkle 3.1s ease-in-out infinite; }
+.stars--1 { animation: twinkle 4.3s ease-in-out -1.4s infinite; }
+.stars--2 { animation: twinkle 5.2s ease-in-out -2.6s infinite; }
+
+@keyframes twinkle {
+  50% { opacity: 0.35; }
+}
+
+.cloud { animation: drift 90s linear infinite alternate; }
+.cloud--1 { animation-duration: 120s; animation-delay: -40s; }
+.cloud--2 { animation-duration: 150s; animation-delay: -80s; }
+
+@keyframes drift {
+  to { translate: -160px 0; }
+}
+
+.glint { animation: glint 3.6s ease-in-out infinite; opacity: 0.2; }
+.glint--1 { animation-delay: -1.2s; }
+.glint--2 { animation-delay: -2.4s; }
+
+@keyframes glint {
+  50% { opacity: 0.75; }
+}
+
+.balloon { animation: sway 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+
+@keyframes sway {
+  from { rotate: -6deg; }
+  to { rotate: 6deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer,
+  .hud > * { transition: none !important; }
+  .stars--0, .stars--1, .stars--2, .cloud, .glint, .balloon { animation: none; }
+}
+
+/* Birds by day, a shooting star by night. */
+.flock { animation: fly 38s linear infinite; }
+.bird { animation: flap 0.9s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.is-night .flock { display: none; }
+
+@keyframes fly {
+  from { translate: 260px 30px; }
+  to { translate: -560px -40px; }
+}
+
+@keyframes flap {
+  to { scale: 1 0.45; }
+}
+
+.shooting-star { opacity: 0; display: none; stroke-dasharray: 70 200; }
+.is-night .shooting-star { display: inline; animation: shoot 9s ease-in 3s infinite; }
+
+@keyframes shoot {
+  0%, 92% { opacity: 0; translate: 0 0; }
+  94% { opacity: 1; }
+  100% { opacity: 0; translate: -160px 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flock, .bird, .is-night .shooting-star { animation: none; }
+}

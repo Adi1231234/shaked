@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>שקד וזוהר בדרך לים המלח</title>
+    <meta name="description" content="ספירה לאחור למירוץ ים המלח - שקד וזוהר רצות לשם כל יום עוד קצת." />
+    <meta name="theme-color" content="#2f8ae0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <svg
+      class="scene"
+      id="scene"
+      viewBox="0 0 1200 900"
+      preserveAspectRatio="xMidYMax slice"
+      role="img"
+      aria-label="שקד וזוהר רצות בכביש מהמדבר אל קו הסיום בים המלח"
+    ></svg>
+
+    <header class="hud">
+      <p class="hud__kicker">שקד וזוהר בדרך לים המלח</p>
+      <h1 class="hud__title" id="title" hidden></h1>
+      <div class="count" id="count">
+        <div class="count__days"><b id="days"></b><span id="days-label"></span></div>
+        <div class="count__clock">
+          <span><b data-part="hours"></b><small>שעות</small></span>
+          <i>:</i>
+          <span><b data-part="minutes"></b><small>דקות</small></span>
+          <i>:</i>
+          <span><b data-part="seconds"></b><small>שניות</small></span>
+        </div>
+        <p class="count__when" id="when"></p>
+      </div>
+      <p class="hud__line" id="line"></p>
+    </header>
+
+    <footer class="status">
+      <div class="status__bar"><i id="bar"></i></div>
+      <p id="status"></p>
+    </footer>
+
+    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
