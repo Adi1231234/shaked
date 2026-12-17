@@ -1,0 +1,57 @@
+/* The countdown: days large, then hours, minutes and seconds. */
+
+.count__days {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  line-height: 1;
+}
+
+.count__days b {
+  font-size: clamp(5.2rem, 28vw, 8rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.count__days span {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.count__clock {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-top: 0.3rem;
+  direction: ltr;
+}
+
+.count__clock span {
+  display: grid;
+  min-width: 3.2rem;
+}
+
+.count__clock b,
+.count__clock i {
+  font-size: 1.9rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.count__clock small {
+  font-size: 0.72rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.count__when {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.9;
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@shaked/dead-sea-run",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shaked and Zohar's countdown to the Dead Sea race.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
