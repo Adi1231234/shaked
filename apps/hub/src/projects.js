@@ -100,6 +100,16 @@ export const projects = [
     accent: '#ffc25c',
   },
   {
+    id: 'good-night',
+    created: '2026-12-18',
+    title: 'לילה טוב',
+    exam: 'לפני השינה',
+    blurb: 'ירח וכוכבים שזזים כשמטים את הטלפון, ולילה טוב בכל השמות שלך.',
+    kind: 'site',
+    href: 'good-night/',
+    accent: '#f3d9a4',
+  },
+  {
     id: 'dead-sea-run',
     created: '2026-12-18',
     title: 'בדרך לים המלח',
