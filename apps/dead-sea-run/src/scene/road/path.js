@@ -50,5 +50,6 @@ export function measureRoad(defs) {
   const finish = table.findIndex(([, y]) => y >= FINISH_Y) / SAMPLES;
   const journey = (p) => at(clamp(p) * finish);
 
-  return { at, journey, finish };
+  // on screen, from the start to the finish line
+  return { at, journey, finish, journeyLength: length * finish };
 }

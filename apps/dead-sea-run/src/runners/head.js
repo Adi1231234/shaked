@@ -1,15 +1,23 @@
-// A runner's head: drawn by default, her photo once one is configured.
-// The photo is only swapped in after it has loaded, so a slow network shows
-// the drawn face rather than an empty circle.
+// A runner's head: drawn by default, her real head once her photo loads.
+//
+// The photo is a cutout of her head and hair with a transparent background,
+// cut off at the upper neck (see the README for how the cutouts are made).
+// Its bottom edge sits on the drawn neck, which has her skin colour and the
+// width of her real neck, so the two join without a seam. It is only swapped
+// in after it has loaded, so a slow network shows the drawn face, not a gap.
 
 import { el } from '../lib/svg.js';
 import { hairFront } from './hair.js';
 
 const HEAD_Y = -84;
 
-// A photo is a little bigger than the drawn head, so a face in it still reads
-// at running size, and it sits in a ring of her colour.
-const PHOTO = { y: -87, r: 17, ring: 2.2 };
+/** Where the photo is cut off: just above the top of her shirt. */
+export const NECK_Y = -73;
+
+// Body units per photo pixel. Every cutout is scaled so her face is 100 px
+// wide, which makes the real faces 18 units wide, a bit larger than the
+// drawn one: a real head on a cute body.
+const UNIT = 0.18;
 
 function face(runner) {
   return [
@@ -26,21 +34,16 @@ export function drawnHead(runner) {
   return el('g', { class: 'runner__head' }, [...face(runner), hairFront(runner)]);
 }
 
-/** Replaces the drawn head with the configured photo once it has loaded. */
-export function loadPhoto(runner, slot, defs) {
+/** Replaces the drawn head with her photo cutout once it has loaded. */
+export function loadPhoto(runner, slot) {
   if (!runner.photo) return;
   const src = `${import.meta.env.BASE_URL}${runner.photo}`;
   const probe = new Image();
   probe.onload = () => {
-    const { y, r, ring } = PHOTO;
-    const clip = `face-${runner.id}`;
-    defs.append(el('clipPath', { id: clip }, [el('circle', { cx: 0, cy: y, r })]));
-    slot.replaceChildren(
-      el('circle', { cx: 0, cy: y + 1.2, r: r + ring + 0.6, fill: '#00000026' }),
-      el('circle', { cx: 0, cy: y, r: r + ring, fill: '#ffffff' }),
-      el('circle', { cx: 0, cy: y, r: r + ring * 0.55, fill: runner.accent }),
-      el('image', { href: src, x: -r, y: y - r, width: r * 2, height: r * 2, 'clip-path': `url(#${clip})`, preserveAspectRatio: 'xMidYMid slice' }),
-    );
+    const width = probe.naturalWidth * UNIT;
+    const height = probe.naturalHeight * UNIT;
+    // the cutout's neck is centred on its bottom edge
+    slot.replaceChildren(el('image', { href: src, x: -width / 2, y: NECK_Y - height, width, height }));
   };
   probe.src = src;
 }

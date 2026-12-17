@@ -17,10 +17,7 @@
 
 .runner.is-idle .runner__idle {
   animation: bounce 1.1s ease-in-out infinite;
-}
-
-.runner.is-idle:nth-child(2) .runner__idle {
-  animation-delay: -0.45s;
+  animation-delay: var(--idle-delay, 0s);
 }
 
 @keyframes bounce {
