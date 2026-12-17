@@ -1,0 +1,45 @@
+/* The iPhone-only cover that asks for the tap the gyroscope needs. The whole
+   screen is the button; the label is a soft glowing pill low on the screen. */
+
+.start {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: end center;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 16dvh);
+  border: 0;
+  background: rgba(4, 5, 18, 0.35);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.start[hidden] {
+  display: none;
+}
+
+.start__label {
+  position: relative;
+  padding: 0.7em 2em;
+  border: 1px solid rgba(255, 236, 205, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 236, 205, 0.06);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+
+/* A slow breathing glow, opacity only. */
+.start__label::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow: 0 0 26px 3px rgba(255, 226, 186, 0.32);
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from { opacity: 0.2; }
+  to { opacity: 1; }
+}

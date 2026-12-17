@@ -1,0 +1,19 @@
+/* Depth layers. The parallax loop only ever writes their transform.
+   A "bleed" layer is bigger than the screen by --bleed on every side, which
+   is more than the furthest any layer travels (7vmin, parallax.js), so an
+   edge never shows however far she tilts. */
+
+:root {
+  --bleed: 9vmin;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.layer--bleed {
+  inset: calc(-1 * var(--bleed));
+}
