@@ -31,8 +31,7 @@ export const now = () => (pinned === null ? Date.now() : pinned + performance.no
 /** Hour of the day in Israel, 0..24 with fractions. */
 export const hourOfDay = (t) => ((((t + OFFSET) % DAY) + DAY) % DAY) / HOUR;
 
-/** "25.12" for a timestamp, in Israel. */
-export function dayMonth(t) {
-  const d = new Date(t + OFFSET);
-  return `${d.getUTCDate()}.${d.getUTCMonth() + 1}`;
-}
+const dayAndMonth = new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+/** "1 בינואר" for a timestamp, in Israel: a date nobody can read as kilometres. */
+export const dayMonth = (t) => dayAndMonth.format(new Date(t + OFFSET));
