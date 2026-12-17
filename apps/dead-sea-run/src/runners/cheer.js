@@ -25,7 +25,7 @@ export function enableCheers(team, burst) {
       busy = true;
       const head = parts.head.getBoundingClientRect();
       bubble(parts.head, pick([...SHOUTS, `קדימה ${friend}!`]));
-      burst(head.left + head.width / 2, head.top, 0.25, [runner.shirt, '#ffd166']);
+      burst(head.left + head.width / 2, head.top, 0.25, [runner.accent, '#ffd166']);
       await tween(700, (t) => {
         const y = -Math.sin(Math.PI * t) * 34;
         parts.hop.setAttribute('transform', `translate(0 ${y.toFixed(1)})`);

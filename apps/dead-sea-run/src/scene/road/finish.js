@@ -36,13 +36,14 @@ function across(road, reach) {
 
 const standing = ({ x, y, scale }, children) => el('g', { transform: translate(x, y, scale) }, children);
 
-function pillar(spot) {
+/** `out` is -1 or 1: the balloons lean away from the road, clear of the runners. */
+function pillar(spot, out) {
   return standing(spot, [
     paint(el('rect', { x: -5, y: -112, width: 10, height: 112, rx: 5 }), '#ff4d6d'),
     paint(el('rect', { x: -5, y: -84, width: 10, height: 12 }), '#ffffff'),
     paint(el('rect', { x: -5, y: -48, width: 10, height: 12 }), '#ffffff'),
-    el('circle', { cx: -6, cy: -124, r: 9, class: 'balloon', fill: '#ffd166' }),
-    el('circle', { cx: 6, cy: -132, r: 9, class: 'balloon', fill: '#2ec4b6' }),
+    el('circle', { cx: out * 4, cy: -124, r: 9, class: 'balloon', fill: '#ffd166' }),
+    el('circle', { cx: out * 14, cy: -134, r: 9, class: 'balloon', fill: '#2ec4b6' }),
   ]);
 }
 
@@ -74,6 +75,6 @@ export function buildFinish(road) {
   const right = across(road, -POST);
   return {
     line: layer(DEPTH.ground, chequers(road)),
-    gate: layer(DEPTH.ground, [pillar(left), pillar(right), ...tape(left, right), finishSign(across(road, -POST - 48))]),
+    gate: layer(DEPTH.ground, [pillar(left, -1), pillar(right, 1), ...tape(left, right), finishSign(across(road, -POST - 48))]),
   };
 }

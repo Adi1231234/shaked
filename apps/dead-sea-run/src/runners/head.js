@@ -3,23 +3,13 @@
 // the drawn face rather than an empty circle.
 
 import { el } from '../lib/svg.js';
+import { hairFront } from './hair.js';
 
 const HEAD_Y = -84;
 
-function hair(runner) {
-  const { hair: color, hairStyle } = runner;
-  const cap = el('path', {
-    d: 'M-14,-82 C-16,-100 16,-100 14,-82 C10,-92 -4,-95 -14,-82 Z',
-    fill: color,
-  });
-  if (hairStyle === 'bun') {
-    return [el('circle', { cx: 0, cy: -101, r: 7, fill: color }), cap];
-  }
-  const tail = el('g', { class: 'runner__tail' }, [
-    el('path', { d: 'M8,-92 C24,-94 26,-76 20,-66 C18,-76 14,-84 8,-86 Z', fill: color }),
-  ]);
-  return [tail, cap];
-}
+// A photo is a little bigger than the drawn head, so a face in it still reads
+// at running size, and it sits in a ring of her colour.
+const PHOTO = { y: -87, r: 17, ring: 2.2 };
 
 function face(runner) {
   return [
@@ -33,7 +23,7 @@ function face(runner) {
 }
 
 export function drawnHead(runner) {
-  return el('g', { class: 'runner__head' }, [...hair(runner), ...face(runner)]);
+  return el('g', { class: 'runner__head' }, [...face(runner), hairFront(runner)]);
 }
 
 /** Replaces the drawn head with the configured photo once it has loaded. */
@@ -42,11 +32,14 @@ export function loadPhoto(runner, slot, defs) {
   const src = `${import.meta.env.BASE_URL}${runner.photo}`;
   const probe = new Image();
   probe.onload = () => {
+    const { y, r, ring } = PHOTO;
     const clip = `face-${runner.id}`;
-    defs.append(el('clipPath', { id: clip }, [el('circle', { cx: 0, cy: HEAD_Y - 2, r: 16 })]));
+    defs.append(el('clipPath', { id: clip }, [el('circle', { cx: 0, cy: y, r })]));
     slot.replaceChildren(
-      el('circle', { cx: 0, cy: HEAD_Y - 2, r: 18, fill: runner.shirt }),
-      el('image', { href: src, x: -16, y: HEAD_Y - 18, width: 32, height: 32, 'clip-path': `url(#${clip})`, preserveAspectRatio: 'xMidYMid slice' }),
+      el('circle', { cx: 0, cy: y + 1.2, r: r + ring + 0.6, fill: '#00000026' }),
+      el('circle', { cx: 0, cy: y, r: r + ring, fill: '#ffffff' }),
+      el('circle', { cx: 0, cy: y, r: r + ring * 0.55, fill: runner.accent }),
+      el('image', { href: src, x: -r, y: y - r, width: r * 2, height: r * 2, 'clip-path': `url(#${clip})`, preserveAspectRatio: 'xMidYMid slice' }),
     );
   };
   probe.src = src;
