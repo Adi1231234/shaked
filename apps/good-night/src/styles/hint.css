@@ -1,0 +1,38 @@
+/* The iPhone-only "לחצי עליי": small, under the words, breathing softly.
+   It never blocks anything (no pointer events); the tap lands on the sky.
+   --words-bottom is set from the laid-out words (see main.js). */
+
+.hint {
+  position: fixed;
+  top: calc(var(--words-bottom, 62%) + 1.4rem);
+  left: 0;
+  right: 0;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 0 14px var(--glow), 0 0 2px rgba(255, 240, 220, 0.5);
+  opacity: 0;
+  animation: arrive 1.6s 3s ease-out forwards, breathe 3.2s 4.6s ease-in-out infinite alternate;
+}
+
+.hint[hidden] {
+  display: none;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(0.3rem); }
+  to { opacity: 0.7; transform: none; }
+}
+
+@keyframes breathe {
+  from { opacity: 0.7; }
+  to { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+    opacity: 0.7;
+  }
+}

@@ -10,7 +10,7 @@ const MOVING = { gather: 3.4, hold: 4.4, scatter: 2.6, rest: 0.6 };
 const CALM = { gather: 1.6, hold: 5, scatter: 1.5, rest: 0.4 };
 const NEXT = { gather: 'hold', hold: 'scatter', scatter: 'rest', rest: 'gather' };
 
-export function createChoreography({ swarm, phrases, view, calm, onLine }) {
+export function createChoreography({ swarm, phrases, view, calm, onLine, onLayout }) {
   const beats = calm ? CALM : MOVING;
   let shapes = [];
   let line = -1;
@@ -22,9 +22,10 @@ export function createChoreography({ swarm, phrases, view, calm, onLine }) {
   const lay = () => {
     const rand = seeded(3);
     shapes = phrases.map((p) => {
-      const { image, lineOf, lines } = inkPhrase(p, view);
-      return { points: samplePoints(image, swarm.count, rand), lineOf, lines };
+      const { image, lineOf, lines, bottom } = inkPhrase(p, view);
+      return { points: samplePoints(image, swarm.count, rand), lineOf, lines, bottom };
     });
+    onLayout(Math.max(...shapes.map((s) => s.bottom))); // the lowest any line reaches
   };
 
   const enter = (name, clock) => {

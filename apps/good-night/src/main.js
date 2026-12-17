@@ -10,9 +10,8 @@ import { createSources } from './motion/sources.js';
 import { listenToTilt } from './motion/tilt.js';
 import { createScene } from './render/scene.js';
 import { createShootingStars } from './sky/shooting.js';
-import { createBeacon } from './start/beacon.js';
-import { createOpening } from './start/opening.js';
-import { needsPermission, offerStart } from './start/permission.js';
+import { openingLight, wordsDue } from './start/opening.js';
+import { needsPermission, offerTilt } from './start/permission.js';
 import { createHand } from './touch/hand.js';
 import { listenToTouch } from './touch/touch.js';
 import { createChoreography } from './words/choreography.js';
@@ -34,15 +33,16 @@ if (!stage) {
   cyclePlain(phrase, phrases);
 } else {
   const { gl, view } = stage;
-  const wordStars = Math.min(view.width, view.height) > 600 ? 4000 : 2400; // larger words on a big screen
+  const wordStars = Math.min(view.width, view.height) > 600 ? 3400 : 2000; // larger words on a big screen
   const scene = createScene(gl, view, wordStars);
   const swarm = createSwarm(wordStars, view, { calm });
-  const choreography = createChoreography({ swarm, phrases, view, calm, onLine: (p) => { phrase.textContent = p; } });
+  const choreography = createChoreography({
+    swarm, phrases, view, calm,
+    onLine: (p) => { phrase.textContent = p; },
+    onLayout: (bottom) => root.style.setProperty('--words-bottom', `${bottom}px`),
+  });
   const hand = createHand();
   const shooting = createShootingStars({ calm });
-  const beacon = createBeacon(view);
-  const waiting = !calm && needsPermission();
-  const opening = createOpening({ waiting });
   let fontsIn = false;
   let started = false;
   let now = 0;
@@ -57,17 +57,11 @@ if (!stage) {
     listenToPointer(sources.pointer);
     listenToTouch(canvas, { hand, shooting, view, clock: () => now });
   }
-  if (waiting) {
-    beacon.show();
-    offerStart(document.querySelector('.start')).then(() => {
-      beacon.release(now);
-      opening.begin(now);
-    });
-  }
+  if (!calm && needsPermission()) offerTilt(document.querySelector('.hint'), canvas);
 
   runLoop((clock, dt) => {
     now = clock;
-    if (!started && fontsIn && opening.wordsDue(clock)) {
+    if (!started && fontsIn && wordsDue(clock)) {
       choreography.start(clock);
       started = true;
     }
@@ -78,11 +72,10 @@ if (!stage) {
     swarm.write(scene.words, clock);
     scene.sparks.reset();
     shooting.write(scene.sparks, clock);
-    beacon.write(scene.sparks, clock);
     scene.sparks.upload();
 
     scene.draw({
-      ...opening.light(clock),
+      ...openingLight(clock),
       time: clock,
       cam: camera(dt),
       spin: calm ? 0 : clock * ((Math.PI * 2) / 1500),
