@@ -9,7 +9,8 @@
 ## מבנה
 
 - `apps/hub/` - עמוד הבית עם הקלפים. זה מה שיושב בשורש האתר. `src/celebration/` הוא מסך הפתיחה: זריקת כובעי סיום על שתי שכבות קנבס וברכת הסיום. הטקסט יושב ב-`overlay.js`, תערובת האימוג'ים בשורה אחת ב-`particles.js`. הכובעים מצוירים כספרייטים שמורים (`sprites.js`) - `fillText` של אימוג'י צבעוני עלה 380ms לפריים מול 0.6ms כך.
-- `apps/` - כל האתרים. `limbs`, `head-neck`, `blood-vessels`, `good-luck` הם HTML כתוב-ביד ומועתקים כמו שהם. `cv`, `ent-roadmap`, `song` נבנים ב-Vite.
+- `apps/` - כל האתרים. `limbs`, `head-neck`, `blood-vessels`, `good-luck` הם HTML כתוב-ביד ומועתקים כמו שהם. `cv`, `ent-roadmap`, `song`, `dead-sea-run` נבנים ב-Vite.
+- `apps/dead-sea-run/` - ספירה לאחור למירוץ ים המלח של שקד וזוהר. תאריך, רצות ותמונות ב-`src/config.js`, פרטים ב-README שלו.
 - `extensions/complete-anatomy-quiz/` - תוסף Chrome. נארז ל-zip ישירות מ-git בזמן build.
 - `desktop/shul-subtitles/` - אפליקציית Electron. לא חלק מה-workspace ולא נכנסת לאתר: היא נבנית ומופצת דרך GitHub Releases.
 - `tools/vite-preset/` - הגדרת ה-Vite היחידה שכל האפליקציות חולקות.
@@ -23,7 +24,7 @@ npm install          # התקנה אחת לכל המונורפו
 npm run build        # מרכיב את כל האתר לתוך dist/
 npm run check        # פותח כל עמוד בדפדפן אמיתי ונכשל אם משהו שבור
 npm run preview      # מגיש את dist/ על http://127.0.0.1:4173/shaked/
-npm run dev:hub      # שרת פיתוח לעמוד הבית (וכן dev:cv, dev:ent-roadmap, dev:song)
+npm run dev:hub      # שרת פיתוח לעמוד הבית (וכן dev:cv, dev:ent-roadmap, dev:song, dev:dead-sea-run)
 ```
 
 לפני `npm run check` בפעם הראשונה צריך `npx playwright install chromium`.
