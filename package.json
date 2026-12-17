@@ -7,6 +7,7 @@
   "workspaces": [
     "tools/vite-preset",
     "apps/cv",
+    "apps/dead-sea-run",
     "apps/ent-roadmap",
     "apps/hub",
     "apps/song"
@@ -15,6 +16,7 @@
     "build": "node tools/build/site.mjs",
     "preview": "node tools/build/serve.mjs",
     "dev:cv": "npm run dev -w @shaked/cv",
+    "dev:dead-sea-run": "npm run dev -w @shaked/dead-sea-run",
     "dev:ent-roadmap": "npm run dev -w @shaked/ent-roadmap",
     "dev:hub": "npm run dev -w @shaked/hub",
     "dev:song": "npm run dev -w @shaked/song",
