@@ -1,6 +1,7 @@
 // Puts the landscape together, back to front, and keeps it in step with the
 // time of day. Returns the road so the runners can find their way on it, and
-// the sky, the sea and the signs, which answer a tap.
+// the sky, the sea and the signs, which answer a tap (and the finish sign,
+// which steps aside for Chen on race day).
 
 import { el } from '../lib/svg.js';
 import { hourOfDay } from '../lib/time.js';
@@ -84,5 +85,6 @@ export function buildScene(svg) {
     sky: sky.layer,
     sea: ground.sea,
     markers,
+    finishSign: finish.sign,
   };
 }

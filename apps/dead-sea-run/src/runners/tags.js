@@ -23,7 +23,7 @@ export function nameTag(runner) {
 }
 
 /** Grows the tag by `k` from its tip and slides it `shift` sideways, still pointing at her head. */
-function setTag(tag, k, shift) {
+export function setTag(tag, k, shift) {
   tag.node.setAttribute('transform', `translate(${shift.toFixed(2)} ${TIP}) scale(${k.toFixed(3)}) translate(0 ${-TIP})`);
   const tip = (-shift / k).toFixed(2);
   tag.pointer.setAttribute('d', `M-4,${TIP - 6.5} L${tip},${TIP} L4,${TIP - 6.5} Z`);

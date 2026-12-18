@@ -22,6 +22,18 @@ async function deadSeaSigns(page, url) {
   return [...(await signCard(page, 14, 'עברתן את זה!')), ...(await signCard(page, 35, 'עוד 12 ימים'))];
 }
 
+/** Dead Sea: Chen is not on the page the evening before the race, and stands at the finish on race morning. */
+async function deadSeaChen(page, url) {
+  const chenAt = async (now) => {
+    await page.goto(`${url}?now=${now}`, { waitUntil: 'load' });
+    return page.locator('.chen').count();
+  };
+  const problems = [];
+  if (await chenAt('2027-02-04T20:00')) problems.push('Chen is on the page before race day');
+  if (!(await chenAt('2027-02-05T06:00'))) problems.push('Chen is missing on race morning');
+  return problems;
+}
+
 export const INTERACTIONS = {
-  'dead-sea-run/': deadSeaSigns,
+  'dead-sea-run/': async (page, url) => [...(await deadSeaSigns(page, url)), ...(await deadSeaChen(page, url))],
 };

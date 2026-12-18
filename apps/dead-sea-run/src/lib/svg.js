@@ -18,3 +18,16 @@ export const polygon = (points) =>
 
 export const translate = (x, y, scale = 1) =>
   `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(3)})`;
+
+/**
+ * A closed outline through [[x, y], ...] (clockwise on screen) whose every
+ * edge bulges outwards in a round bump: curls, clouds, a scalloped edge.
+ */
+export function scallop(points, bulge = 0.62) {
+  const arcs = points.map(([x2, y2], i) => {
+    const [x1, y1] = points.at(i - 1);
+    const r = (Math.hypot(x2 - x1, y2 - y1) * bulge).toFixed(2);
+    return `A${r},${r} 0 0 1 ${x2},${y2}`;
+  });
+  return `M${points.at(-1).join(',')}${arcs.join('')}Z`;
+}

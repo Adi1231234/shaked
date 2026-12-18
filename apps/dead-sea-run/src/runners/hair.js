@@ -4,7 +4,7 @@
 // photo is cut off, so the real hair carries on into the drawn hair.
 
 import { mixColor } from '../lib/math.js';
-import { el } from '../lib/svg.js';
+import { el, scallop } from '../lib/svg.js';
 
 const STYLES = {
   // Shaked: long, loose and wavy, falling over both shoulders
@@ -26,6 +26,25 @@ const STYLES = {
       ['M-11,-74 C-11.5,-69 -10,-65 -11.5,-60', -0.3],
       ['M11.5,-74 C11.5,-70 13,-66 12.5,-61', 0.22],
     ],
+  },
+  // Chen: dark curls, most of them over her right shoulder (the viewer's
+  // left), where the curls in her photo reach the cut; a few peek out behind
+  // her neck on the other side
+  curly: {
+    front: scallop([
+      [-15, -75], [-17.5, -82], [-16.5, -89], [-12, -96], [-5, -99.5], [3, -99.5], [10, -97], [15.5, -91],
+      [17.5, -83], [15.5, -75], [13, -81], [9, -87], [2, -89], [-5, -88.5], [-10.5, -85], [-13, -79],
+    ], 0.6),
+    locks: [
+      scallop([[-18.4, -76], [-15.5, -77], [-12.5, -77.2], [-9.5, -77], [-6.7, -76], [-7.3, -73], [-8.2, -70],
+        [-8.6, -67], [-8.4, -64], [-8.9, -61], [-10, -58.3], [-12.6, -56.6], [-15.4, -56], [-18.2, -57], [-20.3, -59],
+        [-21.6, -61.8], [-22, -64.8], [-22.2, -67.8], [-21.8, -70.8], [-20.6, -73.6]], 0.6),
+      scallop([[7, -76], [9.5, -77], [12, -77], [14.5, -76], [15.8, -73.5], [16.6, -70.6], [16.8, -67.6], [16.4, -64.6],
+        [15, -62], [12.6, -61], [10.2, -61.6], [8.6, -63.8], [8.2, -66.8], [7.8, -70], [7.4, -73]], 0.6),
+    ],
+    reach: 22.5,
+    // her curls are their own texture: no strands drawn over them
+    strands: [],
   },
   // Zohar: pulled back with a middle part into one long braid
   braid: {

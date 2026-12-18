@@ -7,6 +7,7 @@ import './styles/runners.css';
 import './styles/landscape.css';
 import { createConfetti } from './celebration/confetti.js';
 import { celebrate } from './celebration/celebrate.js';
+import { buildChen } from './chen/chen.js';
 import { renderClock, renderHud } from './hud/view.js';
 import { journeyAt } from './journey/state.js';
 import { wait } from './lib/motion.js';
@@ -23,15 +24,17 @@ import { enableTrainedToday } from './trained-today/trained-today.js';
 const scene = buildScene(document.getElementById('scene'));
 const runners = buildRunners(scene);
 const confetti = createConfetti(document.getElementById('confetti'));
+const chen = buildChen(scene, confetti.burst);
 enableCheers(runners.team, confetti.burst);
 enableSkySwitch(scene);
-enableSeaFloat(scene, runners, confetti.burst);
+enableSeaFloat(scene, runners, confetti.burst, chen.seaWay);
 enableSignCards(scene);
 enableTrainedToday(runners, confetti.burst);
 addMuteButton();
 
 let shown = journeyAt(now());
 renderHud(shown);
+chen.setPhase(shown.phase);
 runners.place(shown.yesterday);
 
 /** Once a second: the clock; on a new day or phase, the words and the runners. */
@@ -42,7 +45,10 @@ function tick() {
   if (journey.phase !== shown.phase || journey.day !== shown.day) {
     renderHud(journey);
     runners.place(journey.progress);
-    if (journey.phase !== shown.phase) celebrate(journey.phase, confetti);
+    if (journey.phase !== shown.phase) {
+      chen.setPhase(journey.phase);
+      celebrate(journey.phase, confetti);
+    }
     shown = journey;
   }
   if (Math.floor(t / 60_000) !== minute) {

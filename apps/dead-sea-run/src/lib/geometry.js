@@ -18,3 +18,14 @@ export function inside(points, x, y) {
 
 /** Whether two {left, right, top, bottom} boxes share any area. */
 export const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+/**
+ * How far to slide something sideways, `step` at a time (its sign is the
+ * direction), until the box it covers, `boxAt(dx)`, is clear of every box in
+ * `blocked`.
+ */
+export function slideClear(boxAt, blocked, step) {
+  let dx = 0;
+  while (blocked.some((b) => overlaps(boxAt(dx), b))) dx += step;
+  return dx;
+}
