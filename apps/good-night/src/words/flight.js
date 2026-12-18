@@ -19,6 +19,16 @@ export function createFlights(n) {
   };
 }
 
+/**
+ * Rests star i at p: a finished flight that starts, bends and ends there.
+ * Setting only `pos` is not enough, because the next advance() recomputes pos
+ * from the flight and would pull the star to wherever the flight points.
+ */
+export function place(f, i, p) {
+  for (const v of [f.pos, f.from, f.via, f.to]) v.set(p, i * 3);
+  f.glow[i] = f.glowFrom[i] = f.glowTo[i] = 0;
+}
+
 /** Sends star i from where it is to `to`, bowing out by `bend` on the way. */
 export function fly(f, i, now, delay, dur, to, glow, bend) {
   const k = i * 3;
