@@ -1,5 +1,7 @@
 // Opens one page in a real browser and reports everything that went wrong on it.
 
+import { INTERACTIONS } from './interactions.mjs';
+
 /**
  * Only our own files can fail the build. Google Fonts and the CDN the 3D
  * viewers pull three.js from are outside our control, and letting a hiccup
@@ -34,6 +36,9 @@ export async function checkPage(browser, origin, { path, selector, min = 1 }) {
     await page.waitForSelector(selector, { timeout: 20000, state: 'attached' });
     const found = await page.locator(selector).count();
     if (found < min) problems.push(`expected >=${min} "${selector}", found ${found}`);
+    // and what a visitor does there, where the page has something to tap
+    const interact = INTERACTIONS[path];
+    if (interact) problems.push(...(await interact(page, url)));
   } catch (err) {
     problems.push(err.message.split('\n')[0]);
   }

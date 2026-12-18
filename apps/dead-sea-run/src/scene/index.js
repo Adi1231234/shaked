@@ -1,6 +1,6 @@
 // Puts the landscape together, back to front, and keeps it in step with the
 // time of day. Returns the road so the runners can find their way on it, and
-// the sky and the sea, which answer a tap.
+// the sky, the sea and the signs, which answer a tap.
 
 import { el } from '../lib/svg.js';
 import { hourOfDay } from '../lib/time.js';
@@ -29,6 +29,7 @@ export function buildScene(svg) {
   const asphalt = buildRoad(road);
   const runnersLayer = layer(DEPTH.ground, [], 'runners');
   const finish = buildFinish(road);
+  const markers = buildMarkers(road);
 
   svg.append(
     sky.layer,
@@ -42,7 +43,7 @@ export function buildScene(svg) {
     hills.mid,
     buildDetails(),
     asphalt.layer,
-    buildMarkers(road),
+    markers,
     finish.line,
     ground.salt,
     runnersLayer,
@@ -80,5 +81,6 @@ export function buildScene(svg) {
     defs,
     sky: sky.layer,
     sea: ground.sea,
+    markers,
   };
 }

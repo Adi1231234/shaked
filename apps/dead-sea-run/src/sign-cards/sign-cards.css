@@ -1,0 +1,109 @@
+/* The date signs answer a tap, and the card they open. */
+
+.sign {
+  cursor: pointer;
+}
+
+.sign__board {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.sign__board.is-shaking {
+  animation: sign-shake 0.5s ease-in-out;
+}
+
+@keyframes sign-shake {
+  20% { rotate: -7deg; }
+  40% { rotate: 6deg; }
+  60% { rotate: -4deg; }
+  80% { rotate: 2deg; }
+}
+
+.sign-card {
+  margin: auto;
+  width: min(21rem, 100% - 2rem);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 1.4rem;
+  background: #fff8ec;
+  color: #5b3b2a;
+  text-align: center;
+  font-family: Heebo, system-ui, sans-serif;
+  box-shadow: 0 18px 50px rgba(10, 16, 48, 0.35);
+}
+
+.sign-card::backdrop {
+  background: rgba(10, 16, 48, 0.45);
+}
+
+.sign-card[open] {
+  animation: card-pop 0.35s var(--ease);
+}
+
+@keyframes card-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.88); }
+}
+
+.sign-card__inner {
+  position: relative;
+  padding: 1.6rem 1.4rem 1.5rem;
+}
+
+/* the card holds focus only so the X does not; it is not a control */
+.sign-card__inner:focus {
+  outline: none;
+}
+
+.sign-card__close {
+  position: absolute;
+  inset: 0.25rem auto auto 0.25rem;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font: 400 1.9rem/1 Heebo, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.sign-card__date {
+  font-size: 0.9rem;
+  font-weight: 700;
+  /* a softer colour, not opacity: opacity would lift it over the close button */
+  color: #8a6a58;
+}
+
+.sign-card__lock {
+  display: none;
+  margin-top: 0.6rem;
+  color: #c08a3e;
+}
+
+.sign-card.is-locked .sign-card__lock {
+  display: block;
+}
+
+.sign-card__title {
+  margin-top: 0.35rem;
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #ff5d73;
+}
+
+.sign-card.is-locked .sign-card__title {
+  color: #5b3b2a;
+}
+
+.sign-card__note {
+  margin-top: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sign-card[open] { animation: none; }
+}

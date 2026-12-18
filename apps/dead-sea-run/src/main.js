@@ -15,6 +15,7 @@ import { enableCheers } from './runners/cheer.js';
 import { buildRunners } from './runners/runners.js';
 import { buildScene } from './scene/index.js';
 import { enableSeaFloat } from './sea-float/sea-float.js';
+import { enableSignCards } from './sign-cards/sign-cards.js';
 import { enableSkySwitch } from './sky-switch/sky-switch.js';
 
 const scene = buildScene(document.getElementById('scene'));
@@ -23,6 +24,7 @@ const confetti = createConfetti(document.getElementById('confetti'));
 enableCheers(runners.team, confetti.burst);
 enableSkySwitch(scene);
 enableSeaFloat(scene, runners, confetti.burst);
+enableSignCards(scene);
 
 let shown = journeyAt(now());
 renderHud(shown);
