@@ -7,7 +7,7 @@
 import { lerp } from '../lib/math.js';
 import { discPoint, gaussian, seeded } from '../lib/random.js';
 import { WORD_COLORS } from '../sky/palette.js';
-import { advance, createFlights, fly } from './flight.js';
+import { advance, createFlights, fly, place } from './flight.js';
 import { createJostle, kick, stepJostle } from './jostle.js';
 
 const SKY = { size: 1, bright: 0.32 };
@@ -41,7 +41,7 @@ export function createSwarm(count, view, { calm }) {
   };
 
   for (let i = 0; i < count; i++) {
-    f.pos.set(skyHome(), i * 3);
+    place(f, i, skyHome());
     size[i] = rand() < 0.07 ? 1.7 : 0.75 + rand() * 0.5; // a few brighter anchor stars
     phase[i] = rand() * Math.PI * 2;
     hue[i] = Math.floor(rand() ** 1.8 * WORD_COLORS.length);

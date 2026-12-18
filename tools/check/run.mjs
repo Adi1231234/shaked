@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { cardLinks, files, routes } from './expectations.mjs';
 import { checkPage } from './page-check.mjs';
+import { checkStarWords } from './star-words.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 4178;
@@ -55,7 +56,7 @@ try {
   for (const route of routes()) pages.push(await checkPage(browser, origin, route));
   await browser.close();
 
-  const all = [...pages, ...(await checkFiles())];
+  const all = [...pages, ...(await checkFiles()), checkStarWords()];
   for (const { path, problems } of all) {
     if (problems.length === 0) {
       console.log(`  ok    ${path}`);
