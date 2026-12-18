@@ -6,9 +6,14 @@ import { tween } from '../lib/motion.js';
 /** How high a jump is at t (0..1 of it): up, and back down, `height` at the top. */
 export const arc = (t, height) => Math.sin(Math.PI * t) * height;
 
-/** Raises her `up` body units off the ground, then applies `extra` (a turn, a spin). */
-export function lift(parts, up, extra = '') {
-  parts.hop.setAttribute('transform', `translate(0 ${(-up).toFixed(1)}) ${extra}`.trim());
+/**
+ * Raises her `up` body units off the ground, name tag and all, and turns her
+ * body (not the tag) by `turn`, an SVG transform such as a spin or lying back.
+ */
+export function lift(parts, up, turn = '') {
+  parts.hop.setAttribute('transform', `translate(0 ${(-up).toFixed(1)})`);
+  if (turn) parts.turn.setAttribute('transform', turn);
+  else parts.turn.removeAttribute('transform');
 }
 
 /** One jump on the spot. */
