@@ -17,6 +17,7 @@ import { buildScene } from './scene/index.js';
 import { enableSeaFloat } from './sea-float/sea-float.js';
 import { enableSignCards } from './sign-cards/sign-cards.js';
 import { enableSkySwitch } from './sky-switch/sky-switch.js';
+import { enableTrainedToday } from './trained-today/trained-today.js';
 
 const scene = buildScene(document.getElementById('scene'));
 const runners = buildRunners(scene);
@@ -25,6 +26,7 @@ enableCheers(runners.team, confetti.burst);
 enableSkySwitch(scene);
 enableSeaFloat(scene, runners, confetti.burst);
 enableSignCards(scene);
+enableTrainedToday(runners, confetti.burst);
 
 let shown = journeyAt(now());
 renderHud(shown);
