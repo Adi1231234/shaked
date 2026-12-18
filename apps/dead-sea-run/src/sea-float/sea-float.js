@@ -4,6 +4,7 @@
 import './sea-float.css';
 import { perform } from '../runners/stage.js';
 import { depthAt } from '../scene/road/path.js';
+import { feedback } from '../sound/feedback.js';
 import { float } from './float.js';
 import { ripple } from './ripple.js';
 
@@ -14,6 +15,7 @@ const toScene = (layer, x, y) => new DOMPoint(x, y).matrixTransform(layer.getScr
 
 export function enableSeaFloat(scene, runners, burst) {
   scene.sea.addEventListener('click', (event) => {
+    feedback('splash');
     const { x, y } = toScene(scene.sea, event.clientX, event.clientY);
     ripple(scene.sea, x, y, 80 * depthAt(y));
     burst(event.clientX, event.clientY, 0.12, DROPS);

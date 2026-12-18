@@ -5,6 +5,7 @@ import './sign-cards.css';
 import { config } from '../config.js';
 import { reducedMotion } from '../lib/motion.js';
 import { DAY, at, dayMonth, now } from '../lib/time.js';
+import { feedback } from '../sound/feedback.js';
 import { openCard } from './card.js';
 import { LOCKED, PASSED, START, WEEKS, daysLeft } from './notes.js';
 
@@ -34,6 +35,7 @@ export function enableSignCards(scene) {
     const sign = event.target.closest('.sign');
     if (!sign) return;
     const words = wordsFor(Number(sign.dataset.day), now());
+    feedback('pop');
     if (words.locked) shake(sign);
     openCard(words);
   });

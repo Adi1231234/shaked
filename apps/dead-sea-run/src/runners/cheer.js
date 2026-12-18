@@ -1,6 +1,7 @@
 // Tap a runner and she jumps and calls out to her friend.
 
 import { pick } from '../lib/math.js';
+import { feedback } from '../sound/feedback.js';
 import { hop } from './moves.js';
 import { perform } from './stage.js';
 
@@ -21,8 +22,10 @@ export function enableCheers(team, burst) {
   team.forEach((member, i) => {
     const { runner, parts } = member;
     const friend = team[(i + 1) % team.length].runner.name;
-    parts.root.addEventListener('pointerdown', () =>
+    // a click, not a pointerdown: only a finished tap may start the sound
+    parts.root.addEventListener('click', () =>
       perform([member], async () => {
+        feedback('boing');
         const head = parts.head.getBoundingClientRect();
         bubble(parts.head, pick([...SHOUTS, `קדימה ${friend}!`]));
         burst(head.left + head.width / 2, head.top, 0.25, [runner.accent, '#ffd166']);

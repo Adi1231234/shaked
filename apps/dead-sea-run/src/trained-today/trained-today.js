@@ -4,6 +4,7 @@
 
 import './trained-today.css';
 import { now } from '../lib/time.js';
+import { feedback } from '../sound/feedback.js';
 import { dance } from './dance.js';
 import { markDay, trainingDays } from './log.js';
 import { israelDay, streak } from './streak.js';
@@ -51,6 +52,7 @@ export function enableTrainedToday(runners, burst) {
     const fresh = markDay(today);
     note.show(fresh, trainingDays(), today);
     markDone();
+    feedback(fresh ? 'jingle' : 'pop');
     if (!fresh) return;
     const box = button.getBoundingClientRect();
     burst(box.left + box.width / 2, box.top, 0.9);

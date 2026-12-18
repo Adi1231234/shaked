@@ -17,6 +17,7 @@ import { buildScene } from './scene/index.js';
 import { enableSeaFloat } from './sea-float/sea-float.js';
 import { enableSignCards } from './sign-cards/sign-cards.js';
 import { enableSkySwitch } from './sky-switch/sky-switch.js';
+import { addMuteButton } from './sound/mute.js';
 import { enableTrainedToday } from './trained-today/trained-today.js';
 
 const scene = buildScene(document.getElementById('scene'));
@@ -27,6 +28,7 @@ enableSkySwitch(scene);
 enableSeaFloat(scene, runners, confetti.burst);
 enableSignCards(scene);
 enableTrainedToday(runners, confetti.burst);
+addMuteButton();
 
 let shown = journeyAt(now());
 renderHud(shown);
