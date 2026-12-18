@@ -17,6 +17,7 @@ export function buildRunners(scene) {
   const layer = scene.runnersLayer;
   let at = null; // the fraction of the road they were last placed at
   let where = []; // and the spot each of them stands on there
+  let least; // how far their tags lean apart at least (tags.js decides by default)
   const team = config.runners.map((runner, i) => {
     const member = { runner, parts: figure(runner), shape: silhouette(runner) };
     member.parts.root.style.setProperty('--idle-delay', `${-0.45 * i}s`);
@@ -49,7 +50,7 @@ export function buildRunners(scene) {
     where = spotsAt(f);
     const tags = tagsAt(where);
     tags.forEach(({ x, y, s }, i) => team[i].parts.root.setAttribute('transform', translate(x, y, s)));
-    placeTags(tags);
+    placeTags(tags, least);
     stack(where);
     scene.travelled(f);
   }
@@ -82,7 +83,12 @@ export function buildRunners(scene) {
     /** Where each of them stands on the road right now. */
     spots: () => where,
     /** The boxes their name tags cover when they stand at fraction `f` of the road (scene units). */
-    tagBoxesAt: (f) => tagBoxes(tagsAt(spotsAt(f))),
+    tagBoxesAt: (f) => tagBoxes(tagsAt(spotsAt(f)), least),
+    /** Leans their tags apart by at least `lean` body units from now on (no lean: the usual). */
+    leanTags(lean) {
+      least = lean;
+      if (at !== null) place(at);
+    },
     /** Back on their spots, after an act took them somewhere else. */
     reset: () => place(at),
   };

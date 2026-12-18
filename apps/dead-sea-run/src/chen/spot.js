@@ -1,15 +1,17 @@
-// Where Chen stands on race day, and where things around her go to make
-// room. She stands on the beach just outside the right pillar, in front of
+// Where Chen stands on race day, and where the finish sign goes to make room
+// for her. She stands on the beach just outside the right pillar, in front of
 // its balloons, slid out until she is clear of its shaft and of their name
-// tags: as far up the beach as she can while all of her shadow is on the sand
-// (the shoreline the scene is drawn from decides). The finish sign steps forward down the
-// road until its board is below her feet, so it stands in front of her and
-// neither hides the other; it is drawn in front of the gate, so it may cover
-// a pillar's foot without being hidden itself. And a float takes them to
-// water further out, up the shore from her tag, so their leap never crosses it.
+// tags (in the air too, when a tap makes her jump): as far up the beach as she
+// can while all of her shadow is on the sand (the shoreline the scene is drawn
+// from decides). The sign, whose spot that was on other days, steps forward
+// down the road until its board is below her feet; it is drawn in front of
+// the gate, so it may cover a pillar's foot without being hidden itself. And
+// a float takes them to water further out, up the shore from her tag, so
+// their leap never crosses it.
 
 import { slideClear } from '../lib/geometry.js';
 import { SIZE } from '../runners/lanes.js';
+import { HOP } from '../runners/moves.js';
 import { onSand } from '../scene/ground.js';
 import { POST, SIGN, across, pillarSpots, shaftBoxes } from '../scene/road/gate.js';
 import { depthAt } from '../scene/road/path.js';
@@ -29,8 +31,8 @@ const EDGE = 2;
 const AROUND = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)]);
 // How far above and below the pillar's foot her feet may be (scene units),
 // tried from the top down a unit at a time; how far she slides out from the
-// pillar at a time (body units); and the room kept beside their name tags
-// (scene units: the tags only ever move up, in a hop).
+// pillar at a time (body units); and the room kept round their name tags
+// (scene units).
 const RISE = 40;
 const FALL = 40;
 const SLIDE = 1;
@@ -48,17 +50,25 @@ const bandsAt = (x, y, s) =>
 const shadowOnSand = (x, y, s) =>
   AROUND.every(([cx, cy]) => onSand(x + cx * (SHADOW.half + EDGE) * s, y + cy * (SHADOW.reach + EDGE) * s));
 
-const grow = (box, by) => ({ left: box.left - by, right: box.right + by, top: box.top - by, bottom: box.bottom + by });
+// A name tag to keep clear of, with TAG_ROOM round it and reaching `jump`
+// further down: clear of that standing, she is clear of the tag mid-jump too.
+const avoid = (tag, jump) => ({
+  left: tag.left - TAG_ROOM,
+  right: tag.right + TAG_ROOM,
+  top: tag.top - TAG_ROOM,
+  bottom: tag.bottom + TAG_ROOM + jump,
+});
 
 /** Where she stands, clear of the pillars and of `tags` (their name tags at the finish). */
 export function chenSpot(road, tags) {
   const [, pillar] = pillarSpots(road);
-  const blocked = [...shaftBoxes(road), ...tags.map((tag) => grow(tag, TAG_ROOM))];
+  const shafts = shaftBoxes(road);
   let spot;
   for (let dy = -RISE; dy <= FALL; dy++) {
     const y = pillar.y + dy;
     const scale = depthAt(y);
     const s = scale * SIZE;
+    const blocked = [...shafts, ...tags.map((tag) => avoid(tag, HOP * s))];
     spot = { x: pillar.x + slideClear((dx) => bandsAt(pillar.x + dx, y, s), blocked, SLIDE * s), y, scale };
     if (shadowOnSand(spot.x, y, s)) break;
   }

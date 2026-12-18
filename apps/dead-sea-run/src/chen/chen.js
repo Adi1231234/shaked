@@ -15,8 +15,10 @@ import { holdMedals } from './medals.js';
 import { PAST_HER, chenSpot, signSpot } from './spot.js';
 import { nextShout } from './words.js';
 
-// Her tag leans out, away from Shaked's beside it (body units).
+// Her tag leans out, away from Shaked's beside it, and theirs lean apart
+// less than usual, to leave her room by the gate (body units).
 const TAG_LEAN = 8;
+const THEIR_LEAN = 8;
 
 function create(scene, spot, burst, finished) {
   const runner = config.friend;
@@ -46,6 +48,7 @@ export function buildChen(scene, runners, burst) {
     /** Brings her in from race day on, and keeps her away before it. */
     setPhase(next) {
       phase = next;
+      runners.leanTags(here() ? THEIR_LEAN : undefined);
       if (here()) {
         spot ??= chenSpot(scene.road, runners.tagBoxesAt(1));
         stage ??= create(scene, spot, burst, () => phase === 'done');

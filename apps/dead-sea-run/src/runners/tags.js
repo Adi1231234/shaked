@@ -6,7 +6,8 @@ import { el } from '../lib/svg.js';
 
 // Where the tag's pointer ends, just above the top of her head or hair.
 const TIP = -112;
-// How far a tag leans out when there is room, in body units.
+// How far a tag leans out when there is room, in body units (less when
+// someone stands close beside them: see `least` below).
 const LEAN = 14;
 // Space kept between the two tags, in scene units.
 const GAP = 6;
@@ -34,15 +35,15 @@ export function setTag(tag, k, shift) {
  * where she stands in the scene, her scale (scene units per body unit), how
  * much her tag is grown and half the width of her head in body units.
  * Whoever stands further left on screen leans her tag left, far enough to
- * clear the other tag and the other face.
+ * clear the other tag and the other face, and at least `least`.
  */
-function lean(both) {
+function lean(both, least = LEAN) {
   const [left, right] = [...both].sort((a, b) => a.x - b.x);
   const span = ({ tag, k, s }) => tag.half * k * s;
   const face = ({ head, s }) => head * s;
   const apart = right.x - left.x;
   const away = Math.max(
-    LEAN,
+    least,
     (span(left) + span(right) + GAP - apart) / (left.s + right.s),
     (span(left) + face(right) + GAP - apart) / left.s,
     (span(right) + face(left) + GAP - apart) / right.s,
@@ -53,13 +54,13 @@ function lean(both) {
   ];
 }
 
-export function placeTags(both) {
-  lean(both).forEach(([{ tag, k }, shift]) => setTag(tag, k, shift));
+export function placeTags(both, least) {
+  lean(both, least).forEach(([{ tag, k }, shift]) => setTag(tag, k, shift));
 }
 
 /** The boxes both tags cover once placed, in scene units ({x, y} is where she stands). */
-export const tagBoxes = (both) =>
-  lean(both).map(([{ tag, x, y, s, k }, shift]) => ({
+export const tagBoxes = (both, least) =>
+  lean(both, least).map(([{ tag, x, y, s, k }, shift]) => ({
     left: x + (shift - tag.half * k) * s,
     right: x + (shift + tag.half * k) * s,
     top: y + (TIP - 26 * k) * s,

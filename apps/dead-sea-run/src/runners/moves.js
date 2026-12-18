@@ -16,5 +16,8 @@ export function lift(parts, up, turn = '') {
   else parts.turn.removeAttribute('transform');
 }
 
+/** How high one jump on the spot goes, in body units. */
+export const HOP = 34;
+
 /** One jump on the spot. */
-export const hop = (parts, ms = 700, height = 34) => tween(ms, (t) => lift(parts, arc(t, height)));
+export const hop = (parts, ms = 700, height = HOP) => tween(ms, (t) => lift(parts, arc(t, height)));

@@ -22,3 +22,61 @@
     font-size: clamp(4.5rem, 9vw, 7rem);
   }
 }
+
+/* A phone on its side is too short for a panel over the sea: the words would
+   cover the finish. Here the panel is a column of its own on the right and
+   the scene fits the rest, about as wide as it is drawn (4:3), so the whole
+   road, the gate and its sign stay in view. */
+
+@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  :root {
+    --panel: max(15rem, 100vw - 100vh * 4 / 3);
+  }
+
+  .scene {
+    inset: 0 var(--panel) 0 0;
+    width: auto;
+  }
+
+  .hud {
+    inset: 0 0 0 auto;
+    width: var(--panel);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 0.6rem) calc(env(safe-area-inset-right) + 0.9rem) 4.4rem 0.9rem;
+    border-radius: 0;
+  }
+
+  .hud__kicker {
+    font-size: 0.8rem;
+  }
+
+  .hud__title {
+    font-size: 2rem;
+  }
+
+  .count__days b {
+    font-size: 3.4rem;
+  }
+
+  .count__days span {
+    font-size: 1.2rem;
+  }
+
+  .count__clock b,
+  .count__clock i {
+    font-size: 1.35rem;
+  }
+
+  .hud__line {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+
+  .status {
+    inset: auto calc(env(safe-area-inset-right) + 0.8rem) calc(env(safe-area-inset-bottom) + 0.7rem) auto;
+    width: calc(var(--panel) - 1.6rem);
+  }
+}
