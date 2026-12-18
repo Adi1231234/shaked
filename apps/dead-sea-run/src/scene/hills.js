@@ -58,5 +58,5 @@ function foothills() {
 export function buildHills(defs) {
   const mid = foothills();
   mid.setAttribute('clip-path', 'url(#land)');
-  return { far: moab(), back: masada(), haze: layer(DEPTH.masada, [haze(defs)]), mid };
+  return { far: moab(), back: masada(), haze: layer(DEPTH.masada, [haze(defs)], 'haze'), mid };
 }

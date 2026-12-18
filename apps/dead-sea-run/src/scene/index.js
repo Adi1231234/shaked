@@ -1,5 +1,6 @@
 // Puts the landscape together, back to front, and keeps it in step with the
-// time of day. Returns the road so the runners can find their way on it.
+// time of day. Returns the road so the runners can find their way on it, and
+// the sky so a tap can turn it.
 
 import { el } from '../lib/svg.js';
 import { hourOfDay } from '../lib/time.js';
@@ -48,8 +49,11 @@ export function buildScene(svg) {
     finish.gate,
   );
 
-  function setTime(t) {
-    const hour = hourOfDay(t);
+  let real = 0; // the hour in Israel right now
+  let shift = 0; // how many hours ahead the sky is shown (a tap on the sky)
+
+  function render() {
+    const hour = (real + shift) % 24;
     const palette = paletteAt(hour);
     sky.update(hour, palette);
     applyLight(palette.light);
@@ -57,5 +61,23 @@ export function buildScene(svg) {
     document.documentElement.classList.toggle('is-night', palette.stars > 0.5);
   }
 
-  return { road, runnersLayer, setTime, travelled: asphalt.travelled, defs };
+  const setTime = (t) => {
+    real = hourOfDay(t);
+    render();
+  };
+  const shiftSky = (hours) => {
+    shift = hours;
+    render();
+  };
+
+  return {
+    road,
+    runnersLayer,
+    setTime,
+    hour: () => real,
+    shiftSky,
+    travelled: asphalt.travelled,
+    defs,
+    sky: sky.layer,
+  };
 }

@@ -1,0 +1,12 @@
+/* The sky answers a tap, so the clouds, birds and haze in front of it let the
+   tap through. */
+
+.sky__body {
+  cursor: pointer;
+}
+
+.clouds,
+.life,
+.haze {
+  pointer-events: none;
+}
