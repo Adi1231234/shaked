@@ -101,6 +101,25 @@ html:not(.is-ready) .trained-button {
   }
 }
 
+/* a phone on its side: the panel has the right column, so these go back to
+   the bottom left corner of the scene, low on the desert */
+@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  .trained-button,
+  .trained-note {
+    left: 1rem;
+    right: auto;
+    translate: none;
+  }
+
+  .trained-button {
+    bottom: calc(env(safe-area-inset-bottom) + 0.8rem);
+  }
+
+  .trained-note {
+    bottom: calc(env(safe-area-inset-bottom) + 4rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .trained-button,
   .trained-note {

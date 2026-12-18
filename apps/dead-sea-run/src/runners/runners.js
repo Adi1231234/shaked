@@ -11,12 +11,13 @@ import { loadPhoto } from './head.js';
 import { MIN_TAG, SIZE, spots } from './lanes.js';
 import { silhouette, withPhoto } from './silhouette.js';
 import { perform } from './stage.js';
-import { placeTags } from './tags.js';
+import { placeTags, tagBoxes } from './tags.js';
 
 export function buildRunners(scene) {
   const layer = scene.runnersLayer;
   let at = null; // the fraction of the road they were last placed at
   let where = []; // and the spot each of them stands on there
+  let least; // how far their tags lean apart at least (tags.js decides by default)
   const team = config.runners.map((runner, i) => {
     const member = { runner, parts: figure(runner), shape: silhouette(runner) };
     member.parts.root.style.setProperty('--idle-delay', `${-0.45 * i}s`);
@@ -35,16 +36,21 @@ export function buildRunners(scene) {
     if (order.some(({ node }, i) => layer.children[i] !== node)) layer.append(...order.map(({ node }) => node));
   }
 
+  const spotsAt = (f) => spots(scene.road, clamp(f), team.map(({ shape }) => shape));
+  /** Their name tags, for standing at `stands`. */
+  const tagsAt = (stands) =>
+    team.map(({ parts, shape }, i) => {
+      const { x, y, scale } = stands[i];
+      const s = scale * SIZE;
+      return { tag: parts.tag, x, y, s, k: Math.max(1, MIN_TAG / s), head: shape[0].half };
+    });
+
   function place(f) {
     at = f;
-    where = spots(scene.road, clamp(f), team.map(({ shape }) => shape));
-    const tags = team.map(({ parts, shape }, i) => {
-      const { x, y, scale } = where[i];
-      const s = scale * SIZE;
-      parts.root.setAttribute('transform', translate(x, y, s));
-      return { tag: parts.tag, x, s, k: Math.max(1, MIN_TAG / s), head: shape[0].half };
-    });
-    placeTags(tags);
+    where = spotsAt(f);
+    const tags = tagsAt(where);
+    tags.forEach(({ x, y, s }, i) => team[i].parts.root.setAttribute('transform', translate(x, y, s)));
+    placeTags(tags, least);
     stack(where);
     scene.travelled(f);
   }
@@ -76,6 +82,13 @@ export function buildRunners(scene) {
     settle,
     /** Where each of them stands on the road right now. */
     spots: () => where,
+    /** The boxes their name tags cover when they stand at fraction `f` of the road (scene units). */
+    tagBoxesAt: (f) => tagBoxes(tagsAt(spotsAt(f)), least),
+    /** Leans their tags apart by at least `lean` body units from now on (no lean: the usual). */
+    leanTags(lean) {
+      least = lean;
+      if (at !== null) place(at);
+    },
     /** Back on their spots, after an act took them somewhere else. */
     reset: () => place(at),
   };

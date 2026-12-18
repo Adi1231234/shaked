@@ -8,7 +8,7 @@
 
 import { config } from '../../config.js';
 import { totalDays } from '../../journey/state.js';
-import { overlaps } from '../../lib/geometry.js';
+import { slideClear } from '../../lib/geometry.js';
 import { el, translate } from '../../lib/svg.js';
 import { DAY, at, dayMonth } from '../../lib/time.js';
 import { DEPTH, layer } from '../layer.js';
@@ -65,8 +65,7 @@ function post(road, day, side, lines, color, { minScale = MIN_SCALE, blocked = [
     top: fy - (POST + height) * size,
     bottom: fy,
   });
-  let dx = 0;
-  while (blocked.some((b) => overlaps(box(dx), b))) dx += away * STEP * size;
+  const dx = slideClear(box, blocked, away * STEP * size);
   return el('g', { class: 'sign', 'data-day': day, transform: translate(fx + dx, fy, size) }, [
     hitArea(lines, size),
     el('g', { class: 'sign__board' }, sign(lines, color)),

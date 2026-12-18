@@ -1,0 +1,55 @@
+/* Chen at the finish: bouncing and waving their medals high until they have
+   finished, then jumping for joy with empty hands. */
+
+.chen .runner__idle {
+  animation: chen-bounce 0.42s ease-in-out infinite alternate;
+}
+
+/* each arm turns at her shoulder; --up (from medals.js) is how far it is raised */
+.chen__arm {
+  transform-origin: calc(var(--side) * 12px) -67px;
+  transform: rotate(var(--up));
+  animation: chen-wave 0.84s ease-in-out infinite alternate;
+}
+
+.chen__arm + .chen__arm {
+  animation-delay: -0.42s;
+}
+
+@keyframes chen-bounce {
+  from { transform: translateY(0) scale(1.02, 0.98); }
+  to { transform: translateY(-4px) scale(0.99, 1.01); }
+}
+
+@keyframes chen-wave {
+  from { transform: rotate(calc(var(--up) + var(--side) * 6deg)); }
+  to { transform: rotate(calc(var(--up) - var(--side) * 6deg)); }
+}
+
+/* they wear the medals now: her hands are free to cheer */
+.is-finished .chen__medal {
+  display: none;
+}
+
+.is-finished .chen .runner__idle {
+  animation: chen-jump 0.8s cubic-bezier(0.3, 0, 0.6, 1) infinite;
+}
+
+.is-finished .chen__arm {
+  animation-duration: 0.4s;
+}
+
+@keyframes chen-jump {
+  0%, 100% { transform: translateY(0) scale(1.04, 0.96); }
+  12% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-14px) scale(0.98, 1.03); }
+  88% { transform: translateY(0) scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chen .runner__idle,
+  .is-finished .chen .runner__idle,
+  .chen__arm {
+    animation: none;
+  }
+}

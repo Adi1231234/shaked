@@ -11,7 +11,8 @@
 // They run the half marathon, so the countdown is to 06:45.
 
 // How each of them looks, so her real head sits on a body that matches:
-// Zohar has a long dark braid, Shaked long loose wavy hair. Skin, hair and
+// Zohar has a long dark braid, Shaked long loose wavy hair, Chen dark curls
+// and a grey-green cardigan over a black top. Skin, hair and
 // neck width are measured from her photo just above where it is cut, so the
 // photo joins the drawn neck and hair without a seam.
 const LOOKS = {
@@ -34,6 +35,19 @@ const LOOKS = {
     sleeves: false,
     shorts: '#2b2d42',
     leggings: false,
+  },
+  curly: {
+    // her photo is from an evening under string lights: the cardigan is its
+    // colour by day
+    skin: '#945e3f',
+    neck: 13.3,
+    hair: '#241f1b',
+    hairStyle: 'curly',
+    shirt: '#211c19',
+    cardigan: '#76806b',
+    sleeves: false,
+    shorts: '#3d4f73',
+    leggings: true,
   },
 };
 
@@ -60,6 +74,10 @@ export const config = {
     { id: 'zohar', name: 'זוהר', photo: 'runners/zohar.webp', ...LOOKS.braid, shoes: '#2ec4b6', accent: '#2ec4b6' },
     { id: 'shaked', name: 'שקד', photo: 'runners/shaked.webp', ...LOOKS.wavy, shoes: '#ff5d73', accent: '#ff5d73' },
   ],
+
+  // Their friend Chen: on race day only, she waits on the sand by the finish
+  // gate with their two medals (see src/chen/). No bib: she is not running.
+  friend: { id: 'chen', name: 'חן', photo: 'runners/chen.webp', ...LOOKS.curly, shoes: '#9b5de5', accent: '#9b5de5', bib: false },
 
   from: 'עדי',
 };

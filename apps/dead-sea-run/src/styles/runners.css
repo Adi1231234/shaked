@@ -44,7 +44,8 @@
   font-size: 0.95rem;
   white-space: nowrap;
   pointer-events: none;
-  translate: -50% -130%;
+  /* its bottom edge just above the point it is given (cheer.js) */
+  translate: -50% calc(-100% - 0.3rem);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
   animation: shout 1.6s var(--ease) forwards;
 }

@@ -1,14 +1,23 @@
 // The desert floor down to the shore, and the sea itself with its salt.
 
+import { cubicPoints, inside } from '../lib/geometry.js';
 import { el } from '../lib/svg.js';
 import { DEPTH, layer } from './layer.js';
 import { shape } from './shapes.js';
 import { paint } from './tint.js';
 
-// The shoreline, drawn down from the horizon and back up again.
-const SHORE = 'C660,580 700,720 790,900';
-const SHORE_UP = 'C700,720 660,580 620,440';
+// The shoreline: one curve from the horizon down, drawn down it for the
+// sand and back up it for the sea, and the same curve tells where the sand
+// is for anyone who stands on it.
+const SHORE_CURVE = [[620, 440], [660, 580], [700, 720], [790, 900]];
+const curve = (points) => `C${points.slice(1).join(' ')}`;
+const SHORE = curve(SHORE_CURVE);
+const SHORE_UP = curve([...SHORE_CURVE].reverse());
 const LAND = `M0,440 L620,440 ${SHORE} L0,900 Z`;
+const LAND_OUTLINE = [[0, 440], ...cubicPoints(SHORE_CURVE, 64), [0, 900]];
+
+/** Whether the scene point (x, y) is on the sand (or the road on it), not in the sea. */
+export const onSand = (x, y) => inside(LAND_OUTLINE, x, y);
 
 function gradient(id, colors) {
   return el(

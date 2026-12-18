@@ -1,7 +1,8 @@
 // The finish on the beach: a chequered line across the road, two pillars with
 // balloons, the tape they will run through, and a sign. The line lies on the
 // road under the runners; the pillars and the tape stand in front of them.
-// Nothing here is tall, so it never hides the road behind it.
+// Nothing here is tall, so it never hides the road behind it. The sign can be
+// moved: on race day it steps forward to make room for Chen (src/chen/).
 
 import { el, translate } from '../../lib/svg.js';
 import { DEPTH, layer } from '../layer.js';
@@ -9,7 +10,7 @@ import { shape } from '../shapes.js';
 import { paint } from '../tint.js';
 import { label } from './markers.js';
 import { ribbon } from './ribbon.js';
-import { POST, across, pillarSpots } from './gate.js';
+import { SIGN, across, pillarSpots } from './gate.js';
 import { ROAD_WIDTH } from './road.js';
 
 const COLUMNS = 8;
@@ -55,18 +56,23 @@ function tape(a, b) {
   ];
 }
 
+/** The sign beside the gate, and a way to stand it somewhere else. */
 function finishSign(spot) {
-  return standing(spot, [
-    paint(el('rect', { x: -2, y: -64, width: 4, height: 64 }), '#7a5a44'),
-    paint(el('rect', { x: -48, y: -94, width: 96, height: 32, rx: 8 }), '#ff4d6d'),
+  const node = standing(spot, [
+    paint(el('rect', { x: -2, y: -SIGN.bottom - 2, width: 4, height: SIGN.bottom + 2 }), '#7a5a44'),
+    paint(el('rect', { x: -SIGN.half, y: -SIGN.top, width: 2 * SIGN.half, height: SIGN.top - SIGN.bottom, rx: 8 }), '#ff4d6d'),
     label('קו הסיום', { y: -72, class: 'finish-text' }),
   ]);
+  const standAt = ({ x, y, scale }) => node.setAttribute('transform', translate(x, y, scale));
+  return { node, home: spot, standAt };
 }
 
 export function buildFinish(road) {
   const [left, right] = pillarSpots(road);
+  const sign = finishSign(across(road, SIGN.reach));
   return {
     line: layer(DEPTH.ground, chequers(road)),
-    gate: layer(DEPTH.ground, [pillar(left, -1), pillar(right, 1), ...tape(left, right), finishSign(across(road, -POST - 48))]),
+    gate: layer(DEPTH.ground, [pillar(left, -1), pillar(right, 1), ...tape(left, right), sign.node]),
+    sign,
   };
 }
