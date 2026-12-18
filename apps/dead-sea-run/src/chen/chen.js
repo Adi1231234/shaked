@@ -20,7 +20,7 @@ import { nextShout } from './words.js';
 const TAG_LEAN = 8;
 const THEIR_LEAN = 8;
 
-function create(scene, spot, burst, finished) {
+function create(scene, spot, burst, phase) {
   const runner = config.friend;
   const parts = figure(runner);
   parts.root.classList.add('chen');
@@ -33,7 +33,7 @@ function create(scene, spot, burst, finished) {
   setTag(parts.tag, Math.max(1, MIN_TAG / s), TAG_LEAN);
 
   const member = { runner, parts };
-  parts.root.addEventListener('click', () => cheer(member, nextShout(finished()), burst));
+  parts.root.addEventListener('click', () => cheer(member, nextShout(phase()), burst));
   return layer(DEPTH.ground, [parts.root], 'chen-layer');
 }
 
@@ -51,7 +51,7 @@ export function buildChen(scene, runners, burst) {
       runners.leanTags(here() ? THEIR_LEAN : undefined);
       if (here()) {
         spot ??= chenSpot(scene.road, runners.tagBoxesAt(1));
-        stage ??= create(scene, spot, burst, () => phase === 'done');
+        stage ??= create(scene, spot, burst, () => phase);
         // in front of the gate: she stands before the pillar and its balloons
         if (!stage.isConnected) scene.gate.after(stage);
       } else stage?.remove();
