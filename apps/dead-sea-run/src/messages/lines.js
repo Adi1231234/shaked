@@ -2,7 +2,7 @@
 // Day 1 is the first line; past the end of the list it starts over.
 
 export const daily = [
-  'יצאתן לדרך. כל ריצה מקרבת אתכן לים.',
+  'יצאתן לדרך.',
   'צעד אחרי צעד, ככה מגיעים לים המלח.',
   'הנעליים כבר מתחילות לזכור את הדרך.',
   'אתן רצות, הים מחכה.',
