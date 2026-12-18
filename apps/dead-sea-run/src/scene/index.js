@@ -77,6 +77,7 @@ export function buildScene(svg) {
   return {
     road,
     runnersLayer,
+    gate: finish.gate,
     setTime,
     hour: () => real,
     shiftSky,

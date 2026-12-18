@@ -7,7 +7,9 @@ import { ROAD_WIDTH } from './road.js';
 
 // the pillars stand clear of the road and of the two of them side by side
 export const POST = Math.max(ROAD_WIDTH / 2, PAIR_REACH) + 8;
-// a pillar is 112 tall with its balloons above, reaching 23 to either side
+// A pillar (finish.js draws it) is 112 tall and 10 wide, with its balloons
+// above it, up to 143, reaching 23 to either side.
+const SHAFT = { top: 112, half: 5 };
 const PILLAR = { top: 143, half: 23 };
 
 // The finish sign's board, in its own units: 48 to either side of its post,
@@ -24,6 +26,15 @@ export function across(road, reach, past = 0) {
 
 /** Left and right pillar: where each stands. */
 export const pillarSpots = (road) => [across(road, POST), across(road, -POST)];
+
+/** The box each pillar's shaft covers, without its balloons, in scene units. */
+export const shaftBoxes = (road) =>
+  pillarSpots(road).map(({ x, y, scale }) => ({
+    left: x - SHAFT.half * scale,
+    right: x + SHAFT.half * scale,
+    top: y - SHAFT.top * scale,
+    bottom: y,
+  }));
 
 /** The box each pillar covers, balloons included, in scene units. */
 export const pillarBoxes = (road) =>

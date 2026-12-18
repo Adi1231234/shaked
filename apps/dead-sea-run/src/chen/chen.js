@@ -15,25 +15,29 @@ import { holdMedals } from './medals.js';
 import { PAST_HER, chenSpot, signSpot } from './spot.js';
 import { nextShout } from './words.js';
 
-function create(scene, burst, finished) {
+// Her tag leans out, away from Shaked's beside it (body units).
+const TAG_LEAN = 8;
+
+function create(scene, spot, burst, finished) {
   const runner = config.friend;
   const parts = figure(runner);
   parts.root.classList.add('chen');
   holdMedals(parts);
   loadPhoto(runner, parts.head, () => {});
 
-  const { x, y, scale } = chenSpot(scene.road);
+  const { x, y, scale } = spot;
   const s = scale * SIZE;
   parts.root.setAttribute('transform', translate(x, y, s));
-  setTag(parts.tag, Math.max(1, MIN_TAG / s), 0);
+  setTag(parts.tag, Math.max(1, MIN_TAG / s), TAG_LEAN);
 
   const member = { runner, parts };
   parts.root.addEventListener('click', () => cheer(member, nextShout(finished()), burst));
   return layer(DEPTH.ground, [parts.root], 'chen-layer');
 }
 
-export function buildChen(scene, burst) {
+export function buildChen(scene, runners, burst) {
   let stage = null;
+  let spot = null; // where she stands, worked out once she comes
   let phase = 'journey';
   const here = () => phase !== 'journey';
   return {
@@ -43,11 +47,13 @@ export function buildChen(scene, burst) {
     setPhase(next) {
       phase = next;
       if (here()) {
-        stage ??= create(scene, burst, () => phase === 'done');
-        if (!stage.isConnected) scene.runnersLayer.after(stage);
+        spot ??= chenSpot(scene.road, runners.tagBoxesAt(1));
+        stage ??= create(scene, spot, burst, () => phase === 'done');
+        // in front of the gate: she stands before the pillar and its balloons
+        if (!stage.isConnected) scene.gate.after(stage);
       } else stage?.remove();
       const sign = scene.finishSign;
-      sign.standAt(here() ? signSpot(scene.road) : sign.home);
+      sign.standAt(here() ? signSpot(scene.road, spot) : sign.home);
     },
   };
 }

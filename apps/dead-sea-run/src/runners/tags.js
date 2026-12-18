@@ -30,22 +30,38 @@ export function setTag(tag, k, shift) {
 }
 
 /**
- * Places both tags. Each entry: {tag, x, s, k, head}: her x in the scene,
- * her scale (scene units per body unit), how much her tag is grown and half
- * the width of her head in body units. Whoever stands further left on screen
- * leans her tag left, far enough to clear the other tag and the other face.
+ * How far each of the two tags leans. Each entry: {tag, x, y, s, k, head}:
+ * where she stands in the scene, her scale (scene units per body unit), how
+ * much her tag is grown and half the width of her head in body units.
+ * Whoever stands further left on screen leans her tag left, far enough to
+ * clear the other tag and the other face.
  */
-export function placeTags(both) {
+function lean(both) {
   const [left, right] = [...both].sort((a, b) => a.x - b.x);
   const span = ({ tag, k, s }) => tag.half * k * s;
   const face = ({ head, s }) => head * s;
   const apart = right.x - left.x;
-  const lean = Math.max(
+  const away = Math.max(
     LEAN,
     (span(left) + span(right) + GAP - apart) / (left.s + right.s),
     (span(left) + face(right) + GAP - apart) / left.s,
     (span(right) + face(left) + GAP - apart) / right.s,
   );
-  setTag(left.tag, left.k, -lean);
-  setTag(right.tag, right.k, lean);
+  return [
+    [left, -away],
+    [right, away],
+  ];
 }
+
+export function placeTags(both) {
+  lean(both).forEach(([{ tag, k }, shift]) => setTag(tag, k, shift));
+}
+
+/** The boxes both tags cover once placed, in scene units ({x, y} is where she stands). */
+export const tagBoxes = (both) =>
+  lean(both).map(([{ tag, x, y, s, k }, shift]) => ({
+    left: x + (shift - tag.half * k) * s,
+    right: x + (shift + tag.half * k) * s,
+    top: y + (TIP - 26 * k) * s,
+    bottom: y + (TIP - 6 * k) * s,
+  }));
