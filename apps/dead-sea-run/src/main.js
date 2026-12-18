@@ -25,7 +25,7 @@ const scene = buildScene(document.getElementById('scene'));
 const runners = buildRunners(scene);
 const confetti = createConfetti(document.getElementById('confetti'));
 const chen = buildChen(scene, runners, confetti.burst);
-enableCheers(runners.team, confetti.burst);
+enableCheers(runners.team, confetti.burst, () => shown.phase);
 enableSkySwitch(scene);
 enableSeaFloat(scene, runners, confetti.burst, chen.seaWay);
 enableSignCards(scene);

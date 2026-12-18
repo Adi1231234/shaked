@@ -1,6 +1,9 @@
 // Things a visitor does on a page, played in the real browser once the page
 // has loaded. Each takes the page and its URL and returns the problems found.
 
+import { config } from '../../apps/dead-sea-run/src/config.js';
+import { shoutsFor } from '../../apps/dead-sea-run/src/runners/words.js';
+
 /** Opens the card of one date sign and checks its words, then closes it with the X. */
 async function signCard(page, day, expected) {
   await page.locator(`.sign[data-day="${day}"]`).click({ timeout: 10000 });
@@ -34,6 +37,30 @@ async function deadSeaChen(page, url) {
   return problems;
 }
 
+/**
+ * Dead Sea: Shaked, tapped once the morning run is over, calls out a line of
+ * that phase: a road line on a normal day, a celebration after the finish.
+ */
+async function deadSeaShouts(page, url) {
+  const shoutAt = async (now) => {
+    await page.goto(`${url}?now=${now}`, { waitUntil: 'load' });
+    // her idle bounce never lets her hold still, so the tap goes straight to her
+    await page.locator('.runner[data-runner="shaked"].is-idle').dispatchEvent('click', {}, { timeout: 10000 });
+    return page.locator('.shout').innerText({ timeout: 5000 });
+  };
+  const problems = [];
+  for (const [phase, now] of [['journey', '2027-01-10T12:00'], ['done', '2027-02-05T13:00']]) {
+    const said = await shoutAt(now);
+    const lines = config.runners.flatMap(({ name }) => shoutsFor(phase, name));
+    if (!lines.includes(said)) problems.push(`Shaked called out "${said}" at ${now}, not a ${phase} line`);
+  }
+  return problems;
+}
+
 export const INTERACTIONS = {
-  'dead-sea-run/': async (page, url) => [...(await deadSeaSigns(page, url)), ...(await deadSeaChen(page, url))],
+  'dead-sea-run/': async (page, url) => [
+    ...(await deadSeaSigns(page, url)),
+    ...(await deadSeaChen(page, url)),
+    ...(await deadSeaShouts(page, url)),
+  ],
 };

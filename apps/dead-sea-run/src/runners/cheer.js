@@ -1,12 +1,12 @@
-// Tap a runner and she jumps and calls out to her friend. Chen's tap is the
-// same act with her own words (src/chen/).
+// Tap a runner and she jumps and calls out to her friend, words for the
+// phase they are in (words.js). Chen's tap is the same act with her own
+// words (src/chen/).
 
 import { pick } from '../lib/math.js';
 import { feedback } from '../sound/feedback.js';
 import { HOP, hop } from './moves.js';
 import { perform } from './stage.js';
-
-const SHOUTS = ['יאללה!', 'אנחנו על זה!', 'עוד קצת!', 'איזה כיף!', 'ים המלח, אנחנו באות!'];
+import { shoutsFor } from './words.js';
 
 // Her idle bounce lifts her tag too, by up to this (body units): Chen's jump
 // for joy once they have finished (chen.css) is the biggest.
@@ -46,10 +46,11 @@ export const cheer = (member, text, burst) =>
     await hop(parts);
   });
 
-export function enableCheers(team, burst) {
+/** `phase` tells the phase on show (journey/state.js) at the moment of the tap. */
+export function enableCheers(team, burst, phase) {
   team.forEach((member, i) => {
     const friend = team[(i + 1) % team.length].runner.name;
     // a click, not a pointerdown: only a finished tap may start the sound
-    member.parts.root.addEventListener('click', () => cheer(member, pick([...SHOUTS, `קדימה ${friend}!`]), burst));
+    member.parts.root.addEventListener('click', () => cheer(member, pick(shoutsFor(phase(), friend)), burst));
   });
 }
