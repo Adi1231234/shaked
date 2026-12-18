@@ -1,0 +1,17 @@
+/* The splash rings, and the two of them floating with no shadow and no tag. */
+
+.sea {
+  cursor: pointer;
+}
+
+.ripple {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.runner.is-floating .runner__tag,
+.runner.is-floating .runner__shadow {
+  display: none;
+}

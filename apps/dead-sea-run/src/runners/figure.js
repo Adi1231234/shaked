@@ -60,7 +60,7 @@ export function figure(runner) {
   const tag = nameTag(runner);
   const hop = el('g', { class: 'runner__hop' }, [el('g', { class: 'runner__idle' }, [bob, tag.node])]);
   const root = el('g', { class: 'runner', 'data-runner': runner.id, role: 'button', 'aria-label': runner.name }, [
-    el('ellipse', { cx: 0, cy: 0, rx: 17, ry: 4.5, fill: '#00000030' }),
+    el('ellipse', { cx: 0, cy: 0, rx: 17, ry: 4.5, fill: '#00000030', class: 'runner__shadow' }),
     hop,
   ]);
   return { root, hop, bob, legs, arms, head, tag, tail: bob.querySelector('.runner__tail') };

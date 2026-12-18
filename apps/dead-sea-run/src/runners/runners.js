@@ -10,11 +10,13 @@ import { pose, strideAt } from './gait.js';
 import { loadPhoto } from './head.js';
 import { MIN_TAG, SIZE, spots } from './lanes.js';
 import { silhouette, withPhoto } from './silhouette.js';
+import { perform } from './stage.js';
 import { placeTags } from './tags.js';
 
 export function buildRunners(scene) {
   const layer = scene.runnersLayer;
-  let at = null; // where they were last placed
+  let at = null; // the fraction of the road they were last placed at
+  let where = []; // and the spot each of them stands on there
   const team = config.runners.map((runner, i) => {
     const member = { runner, parts: figure(runner), shape: silhouette(runner) };
     member.parts.root.style.setProperty('--idle-delay', `${-0.45 * i}s`);
@@ -35,7 +37,7 @@ export function buildRunners(scene) {
 
   function place(f) {
     at = f;
-    const where = spots(scene.road, clamp(f), team.map(({ shape }) => shape));
+    where = spots(scene.road, clamp(f), team.map(({ shape }) => shape));
     const tags = team.map(({ parts, shape }, i) => {
       const { x, y, scale } = where[i];
       const s = scale * SIZE;
@@ -49,18 +51,32 @@ export function buildRunners(scene) {
 
   const settle = (idle) => team.forEach(({ parts }) => parts.root.classList.toggle('is-idle', idle));
 
-  /** Runs from fraction `from` to `to` over `ms`, then stands by. */
-  async function run(from, to, ms) {
-    settle(false);
-    await tween(ms, (t) => {
-      place(from + (to - from) * easeInOut(t));
-      // ease the stride in at the start and out at the end
-      const amount = Math.min(1, t * 6, (1 - t) * 4);
-      team.forEach(({ parts }, i) => pose(parts, strideAt((t * ms) / 1000) + i * 1.7, amount));
-    });
-    team.forEach(({ parts }) => pose(parts, 0, 0));
-    settle(true);
-  }
+  /** Runs from fraction `from` to `to` over `ms`, then stands by. Waits for any act in progress. */
+  const run = (from, to, ms) =>
+    perform(
+      team,
+      async () => {
+        settle(false);
+        await tween(ms, (t) => {
+          place(from + (to - from) * easeInOut(t));
+          // ease the stride in at the start and out at the end
+          const amount = Math.min(1, t * 6, (1 - t) * 4);
+          team.forEach(({ parts }, i) => pose(parts, strideAt((t * ms) / 1000) + i * 1.7, amount));
+        });
+        team.forEach(({ parts }) => pose(parts, 0, 0));
+        settle(true);
+      },
+      { queue: true },
+    );
 
-  return { team, place, run };
+  return {
+    team,
+    place,
+    run,
+    settle,
+    /** Where each of them stands on the road right now. */
+    spots: () => where,
+    /** Back on their spots, after an act took them somewhere else. */
+    reset: () => place(at),
+  };
 }
