@@ -11,7 +11,7 @@
 // They run the half marathon, so the countdown is to 06:45.
 
 // How each of them looks, so her real head sits on a body that matches:
-// Shaked has a long dark braid, Zohar long loose wavy hair. Skin, hair and
+// Zohar has a long dark braid, Shaked long loose wavy hair. Skin, hair and
 // neck width are measured from her photo just above where it is cut, so the
 // photo joins the drawn neck and hair without a seam.
 const LOOKS = {
@@ -57,8 +57,8 @@ export const config = {
   // `photo` is a cutout of her head inside public/ (see the README); null
   // draws the face instead. `accent` colours her name tag, bib and neckline.
   runners: [
-    { id: 'shaked', name: 'שקד', photo: 'runners/shaked.webp', ...LOOKS.braid, shoes: '#ff5d73', accent: '#ff5d73' },
-    { id: 'zohar', name: 'זוהר', photo: 'runners/zohar.webp', ...LOOKS.wavy, shoes: '#2ec4b6', accent: '#2ec4b6' },
+    { id: 'zohar', name: 'זוהר', photo: 'runners/zohar.webp', ...LOOKS.braid, shoes: '#2ec4b6', accent: '#2ec4b6' },
+    { id: 'shaked', name: 'שקד', photo: 'runners/shaked.webp', ...LOOKS.wavy, shoes: '#ff5d73', accent: '#ff5d73' },
   ],
 
   from: 'עדי',

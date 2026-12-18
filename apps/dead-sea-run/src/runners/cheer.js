@@ -1,7 +1,9 @@
 // Tap a runner and she jumps and calls out to her friend.
 
 import { pick } from '../lib/math.js';
-import { tween } from '../lib/motion.js';
+import { feedback } from '../sound/feedback.js';
+import { hop } from './moves.js';
+import { perform } from './stage.js';
 
 const SHOUTS = ['יאללה!', 'אנחנו על זה!', 'עוד קצת!', 'איזה כיף!', 'ים המלח, אנחנו באות!'];
 
@@ -17,20 +19,18 @@ function bubble(target, text) {
 }
 
 export function enableCheers(team, burst) {
-  team.forEach(({ runner, parts }, i) => {
+  team.forEach((member, i) => {
+    const { runner, parts } = member;
     const friend = team[(i + 1) % team.length].runner.name;
-    let busy = false;
-    parts.root.addEventListener('pointerdown', async () => {
-      if (busy) return;
-      busy = true;
-      const head = parts.head.getBoundingClientRect();
-      bubble(parts.head, pick([...SHOUTS, `קדימה ${friend}!`]));
-      burst(head.left + head.width / 2, head.top, 0.25, [runner.accent, '#ffd166']);
-      await tween(700, (t) => {
-        const y = -Math.sin(Math.PI * t) * 34;
-        parts.hop.setAttribute('transform', `translate(0 ${y.toFixed(1)})`);
-      });
-      busy = false;
-    });
+    // a click, not a pointerdown: only a finished tap may start the sound
+    parts.root.addEventListener('click', () =>
+      perform([member], async () => {
+        feedback('boing');
+        const head = parts.head.getBoundingClientRect();
+        bubble(parts.head, pick([...SHOUTS, `קדימה ${friend}!`]));
+        burst(head.left + head.width / 2, head.top, 0.25, [runner.accent, '#ffd166']);
+        await hop(parts);
+      }),
+    );
   });
 }

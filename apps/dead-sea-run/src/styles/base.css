@@ -1,6 +1,5 @@
 :root {
   --ink: #ffffff;
-  --sky: #2f8ae0;
   --glass: rgba(22, 26, 60, 0.42);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -21,7 +20,8 @@ body {
 }
 
 body {
-  background: var(--sky);
+  /* the sky's colour, kept in step with the hour by the scene */
+  background: #2f8ae0;
   color: var(--ink);
   font-family: Heebo, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;

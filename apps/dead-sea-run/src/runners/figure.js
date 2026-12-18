@@ -58,10 +58,13 @@ export function figure(runner) {
     head,
   ]);
   const tag = nameTag(runner);
-  const hop = el('g', { class: 'runner__hop' }, [el('g', { class: 'runner__idle' }, [bob, tag.node])]);
+  // a turn (spinning, lying back) turns her body only: the tag rises and falls
+  // with her but always stays upright and readable
+  const turn = el('g', { class: 'runner__turn' }, [bob]);
+  const hop = el('g', { class: 'runner__hop' }, [el('g', { class: 'runner__idle' }, [turn, tag.node])]);
   const root = el('g', { class: 'runner', 'data-runner': runner.id, role: 'button', 'aria-label': runner.name }, [
-    el('ellipse', { cx: 0, cy: 0, rx: 17, ry: 4.5, fill: '#00000030' }),
+    el('ellipse', { cx: 0, cy: 0, rx: 17, ry: 4.5, fill: '#00000030', class: 'runner__shadow' }),
     hop,
   ]);
-  return { root, hop, bob, legs, arms, head, tag, tail: bob.querySelector('.runner__tail') };
+  return { root, hop, turn, bob, legs, arms, head, tag, tail: bob.querySelector('.runner__tail') };
 }

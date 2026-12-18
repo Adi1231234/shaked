@@ -9,16 +9,24 @@ import { figure } from './figure.js';
 import { pose, strideAt } from './gait.js';
 import { loadPhoto } from './head.js';
 import { MIN_TAG, SIZE, spots } from './lanes.js';
+import { silhouette, withPhoto } from './silhouette.js';
+import { perform } from './stage.js';
 import { placeTags } from './tags.js';
 
 export function buildRunners(scene) {
   const layer = scene.runnersLayer;
+  let at = null; // the fraction of the road they were last placed at
+  let where = []; // and the spot each of them stands on there
   const team = config.runners.map((runner, i) => {
-    const parts = figure(runner);
-    parts.root.style.setProperty('--idle-delay', `${-0.45 * i}s`);
-    loadPhoto(runner, parts.head);
-    layer.append(parts.root);
-    return { runner, parts };
+    const member = { runner, parts: figure(runner), shape: silhouette(runner) };
+    member.parts.root.style.setProperty('--idle-delay', `${-0.45 * i}s`);
+    // her photo head takes more room than the drawn one: make room for it
+    loadPhoto(runner, member.parts.head, (width, height) => {
+      member.shape = withPhoto(member.shape, width, height);
+      if (at !== null) place(at);
+    });
+    layer.append(member.parts.root);
+    return member;
   });
 
   /** Draws the one nearer the viewer (lower on screen) last, on top. */
@@ -28,12 +36,13 @@ export function buildRunners(scene) {
   }
 
   function place(f) {
-    const where = spots(scene.road, clamp(f));
-    const tags = team.map(({ parts }, i) => {
+    at = f;
+    where = spots(scene.road, clamp(f), team.map(({ shape }) => shape));
+    const tags = team.map(({ parts, shape }, i) => {
       const { x, y, scale } = where[i];
       const s = scale * SIZE;
       parts.root.setAttribute('transform', translate(x, y, s));
-      return { tag: parts.tag, x, s, k: Math.max(1, MIN_TAG / s) };
+      return { tag: parts.tag, x, s, k: Math.max(1, MIN_TAG / s), head: shape[0].half };
     });
     placeTags(tags);
     stack(where);
@@ -42,18 +51,32 @@ export function buildRunners(scene) {
 
   const settle = (idle) => team.forEach(({ parts }) => parts.root.classList.toggle('is-idle', idle));
 
-  /** Runs from fraction `from` to `to` over `ms`, then stands by. */
-  async function run(from, to, ms) {
-    settle(false);
-    await tween(ms, (t) => {
-      place(from + (to - from) * easeInOut(t));
-      // ease the stride in at the start and out at the end
-      const amount = Math.min(1, t * 6, (1 - t) * 4);
-      team.forEach(({ parts }, i) => pose(parts, strideAt((t * ms) / 1000) + i * 1.7, amount));
-    });
-    team.forEach(({ parts }) => pose(parts, 0, 0));
-    settle(true);
-  }
+  /** Runs from fraction `from` to `to` over `ms`, then stands by. Waits for any act in progress. */
+  const run = (from, to, ms) =>
+    perform(
+      team,
+      async () => {
+        settle(false);
+        await tween(ms, (t) => {
+          place(from + (to - from) * easeInOut(t));
+          // ease the stride in at the start and out at the end
+          const amount = Math.min(1, t * 6, (1 - t) * 4);
+          team.forEach(({ parts }, i) => pose(parts, strideAt((t * ms) / 1000) + i * 1.7, amount));
+        });
+        team.forEach(({ parts }) => pose(parts, 0, 0));
+        settle(true);
+      },
+      { queue: true },
+    );
 
-  return { team, place, run };
+  return {
+    team,
+    place,
+    run,
+    settle,
+    /** Where each of them stands on the road right now. */
+    spots: () => where,
+    /** Back on their spots, after an act took them somewhere else. */
+    reset: () => place(at),
+  };
 }

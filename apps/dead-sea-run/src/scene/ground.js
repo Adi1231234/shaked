@@ -47,7 +47,7 @@ export function buildGround(defs) {
     sea: layer(DEPTH.ground, [
       el('path', { d: `M620,440 L1200,440 L1200,900 L790,900 ${SHORE_UP}Z`, fill: 'url(#water)' }),
       glints(),
-    ]),
+    ], 'sea'),
     land: layer(DEPTH.ground, [
       el('path', { d: LAND, fill: 'url(#sand)' }),
       shape(`M620,440 ${SHORE}`, '#fff3dc', { fill: 'none', 'stroke-width': 7, opacity: 0.8 }),

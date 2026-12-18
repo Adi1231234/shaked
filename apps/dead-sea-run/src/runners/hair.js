@@ -7,7 +7,7 @@ import { mixColor } from '../lib/math.js';
 import { el } from '../lib/svg.js';
 
 const STYLES = {
-  // Zohar: long, loose and wavy, falling over both shoulders
+  // Shaked: long, loose and wavy, falling over both shoulders
   long: {
     front: 'M-14,-80 C-16,-100 16,-100 14,-80 C14,-76 14,-73 13,-70 C11,-76 9,-85 2,-89 ' +
       'L0,-87.5 L-2,-89 C-9,-85 -11,-76 -13,-70 C-14,-73 -14,-76 -14,-80 Z',
@@ -18,6 +18,8 @@ const STYLES = {
       'M7,-76 C7,-70 9.5,-67 9.2,-63 C9,-61 11,-60 11.5,-58 C12.5,-59.5 14.5,-59 15,-57.5 ' +
         'C16.5,-59 17.5,-60.5 16.5,-63 C15.5,-66 17,-70 15,-76 Z',
     ],
+    // how far the locks reach to either side of her centre
+    reach: 22.5,
     // a few strands, so the drawn hair has some of the texture of the real hair above it
     strands: [
       ['M-16.5,-74 C-17.5,-69 -15,-64 -17,-58.5', 0.22],
@@ -25,10 +27,11 @@ const STYLES = {
       ['M11.5,-74 C11.5,-70 13,-66 12.5,-61', 0.22],
     ],
   },
-  // Shaked: pulled back with a middle part into one long braid
+  // Zohar: pulled back with a middle part into one long braid
   braid: {
     front: 'M-14,-83 C-16,-100 16,-100 14,-83 C10,-88 3,-90.5 0,-88.5 C-3,-90.5 -10,-88 -14,-83 Z',
     braid: true,
+    reach: 13.5,
   },
 };
 
@@ -37,6 +40,9 @@ const STYLES = {
 export const BRAID_PIVOT = [-7.5, -74];
 
 const path = (d, color) => el('path', { d, fill: color });
+
+/** How far her hair below the neck reaches to either side of her centre. */
+export const hairReach = (runner) => STYLES[runner.hairStyle].reach;
 
 export const hairFront = (runner) => path(STYLES[runner.hairStyle].front, runner.hair);
 

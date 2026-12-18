@@ -1,0 +1,27 @@
+// Things a visitor does on a page, played in the real browser once the page
+// has loaded. Each takes the page and its URL and returns the problems found.
+
+/** Opens the card of one date sign and checks its words, then closes it with the X. */
+async function signCard(page, day, expected) {
+  await page.locator(`.sign[data-day="${day}"]`).click({ timeout: 10000 });
+  const card = page.locator('dialog.sign-card[open]');
+  await card.waitFor({ timeout: 5000 });
+  const text = await card.innerText();
+  await card.locator('.sign-card__close').click({ timeout: 5000 });
+  await card.waitFor({ state: 'detached', timeout: 5000 });
+  return text.includes(expected) ? [] : [`sign ${day} opened "${text.replace(/\s+/g, ' ').trim()}"`];
+}
+
+/**
+ * Dead Sea: with the clock pinned to 10 January, the sign for 1 January (day
+ * 14) is behind them and opens its note; the one for 22 January (day 35) is
+ * ahead and opens locked.
+ */
+async function deadSeaSigns(page, url) {
+  await page.goto(`${url}?now=2027-01-10T12:00`, { waitUntil: 'load' });
+  return [...(await signCard(page, 14, 'עברתן את זה!')), ...(await signCard(page, 35, 'עוד 12 ימים'))];
+}
+
+export const INTERACTIONS = {
+  'dead-sea-run/': deadSeaSigns,
+};

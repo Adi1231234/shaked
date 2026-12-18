@@ -1,0 +1,109 @@
+/* The "רצתי היום!" button in the bottom left corner, just above the progress
+   pill and clear of the finish line where the two of them end up, and the
+   note it opens above it. */
+
+.trained-button,
+.trained-note {
+  position: fixed;
+  left: 1rem;
+  bottom: calc(env(safe-area-inset-bottom) + 4.7rem);
+  z-index: 3;
+}
+
+.trained-button {
+  width: max-content;
+  min-height: 44px;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd166;
+  color: #5b3b2a;
+  font: 800 1rem/1 Heebo, system-ui, sans-serif;
+  box-shadow: 0 6px 18px rgba(10, 16, 48, 0.28);
+  cursor: pointer;
+  transition: opacity 0.9s var(--ease) 0.8s, transform 0.15s var(--ease);
+}
+
+html:not(.is-ready) .trained-button {
+  opacity: 0;
+}
+
+.trained-button:active {
+  transform: scale(0.94);
+}
+
+.trained-button.is-done {
+  background: #fff8ec;
+}
+
+.trained-button.is-done::before {
+  content: '✓ ';
+  color: #2ec4b6;
+}
+
+.trained-note {
+  bottom: calc(env(safe-area-inset-bottom) + 8rem);
+  transform-origin: 20% 100%;
+  /* small, so it keeps to the corner and the dance stays in view */
+  width: max-content;
+  max-width: 10rem;
+  padding: 0.55rem 0.9rem 0.6rem;
+  border-radius: 1.2rem;
+  background: #fff8ec;
+  color: #5b3b2a;
+  text-align: center;
+  box-shadow: 0 12px 34px rgba(10, 16, 48, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.trained-note.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.trained-note__title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ff5d73;
+}
+
+.trained-note__row {
+  font-size: 1.25rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.trained-note__total {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #8a6a58;
+}
+
+/* on a wide screen the pill sits under the panel on the right, away from the
+   road: these go centred above it */
+@media (min-aspect-ratio: 5/4) and (min-width: 640px) {
+  .trained-button,
+  .trained-note {
+    left: auto;
+    right: calc(4vw + min(27rem, 38vw) / 2);
+    translate: 50% 0;
+  }
+
+  .trained-button {
+    bottom: calc(7vh + 4rem);
+  }
+
+  .trained-note {
+    bottom: calc(7vh + 7.1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trained-button,
+  .trained-note {
+    transition: none;
+  }
+}

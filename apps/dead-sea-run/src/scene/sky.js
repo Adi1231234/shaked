@@ -25,11 +25,11 @@ export function buildSky(defs) {
   defs.append(glow('sun-glow', ['#fff6d8', '#ffd27a', '#ffb347'], 0.9), glow('moon-glow', ['#eef1ff', '#bfcaff', '#8fa0ff'], 0.35));
 
   const starLayer = stars();
-  const sun = el('g', {}, [
+  const sun = el('g', { class: 'sky__body' }, [
     el('circle', { r: 120, fill: 'url(#sun-glow)' }),
     el('circle', { r: 28, fill: '#fff3c4' }),
   ]);
-  const moon = el('g', {}, [
+  const moon = el('g', { class: 'sky__body' }, [
     el('circle', { r: 90, fill: 'url(#moon-glow)' }),
     el('circle', { r: 20, fill: '#f4f1e1' }),
     el('circle', { r: 3.5, cx: -6, cy: 5, fill: '#dcd7c2' }),
