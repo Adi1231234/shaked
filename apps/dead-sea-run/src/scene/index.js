@@ -58,7 +58,9 @@ export function buildScene(svg) {
     const palette = paletteAt(hour);
     sky.update(hour, palette);
     applyLight(palette.light);
-    document.documentElement.style.setProperty('--sky', palette.top);
+    // straight on the body, not a custom property on the root: that would
+    // restyle every element on each frame of a sky change
+    document.body.style.backgroundColor = palette.top;
     document.documentElement.classList.toggle('is-night', palette.stars > 0.5);
   }
 
