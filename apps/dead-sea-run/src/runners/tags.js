@@ -30,13 +30,22 @@ function setTag(tag, k, shift) {
 }
 
 /**
- * Places both tags. Each entry: {tag, x, s, k}: her x in the scene, her
- * scale (scene units per body unit) and how much her tag is grown.
+ * Places both tags. Each entry: {tag, x, s, k, head}: her x in the scene,
+ * her scale (scene units per body unit), how much her tag is grown and half
+ * the width of her head in body units. Whoever stands further left on screen
+ * leans her tag left, far enough to clear the other tag and the other face.
  */
-export function placeTags([left, right]) {
+export function placeTags(both) {
+  const [left, right] = [...both].sort((a, b) => a.x - b.x);
   const span = ({ tag, k, s }) => tag.half * k * s;
-  const needed = span(left) + span(right) + GAP - (right.x - left.x);
-  const lean = Math.max(LEAN, needed / (left.s + right.s));
+  const face = ({ head, s }) => head * s;
+  const apart = right.x - left.x;
+  const lean = Math.max(
+    LEAN,
+    (span(left) + span(right) + GAP - apart) / (left.s + right.s),
+    (span(left) + face(right) + GAP - apart) / left.s,
+    (span(right) + face(left) + GAP - apart) / right.s,
+  );
   setTag(left.tag, left.k, -lean);
   setTag(right.tag, right.k, lean);
 }

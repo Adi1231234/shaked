@@ -34,8 +34,11 @@ export function drawnHead(runner) {
   return el('g', { class: 'runner__head' }, [...face(runner), hairFront(runner)]);
 }
 
-/** Replaces the drawn head with her photo cutout once it has loaded. */
-export function loadPhoto(runner, slot) {
+/**
+ * Replaces the drawn head with her photo cutout once it has loaded, then
+ * tells `onLoad` its size in body units.
+ */
+export function loadPhoto(runner, slot, onLoad) {
   if (!runner.photo) return;
   const src = `${import.meta.env.BASE_URL}${runner.photo}`;
   const probe = new Image();
@@ -44,6 +47,7 @@ export function loadPhoto(runner, slot) {
     const height = probe.naturalHeight * UNIT;
     // the cutout's neck is centred on its bottom edge
     slot.replaceChildren(el('image', { href: src, x: -width / 2, y: NECK_Y - height, width, height }));
+    onLoad(width, height);
   };
   probe.src = src;
 }

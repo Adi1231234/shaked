@@ -5,7 +5,7 @@ import { DEPTH, layer } from '../layer.js';
 import { shape } from '../shapes.js';
 import { ribbon } from './ribbon.js';
 
-export const ROAD_WIDTH = 74;
+export const ROAD_WIDTH = 96;
 const WIDTH = ROAD_WIDTH;
 
 function dashes(road) {
