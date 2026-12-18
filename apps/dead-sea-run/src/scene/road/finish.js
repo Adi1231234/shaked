@@ -9,13 +9,11 @@ import { shape } from '../shapes.js';
 import { paint } from '../tint.js';
 import { label } from './markers.js';
 import { ribbon } from './ribbon.js';
-import { PAIR_REACH } from '../../runners/lanes.js';
+import { POST, across, pillarSpots } from './gate.js';
 import { ROAD_WIDTH } from './road.js';
 
 const COLUMNS = 8;
 const ALONG = 0.007; // how much of the road the chequered strip covers
-// the pillars stand clear of the road and of the two of them side by side
-const POST = Math.max(ROAD_WIDTH / 2, PAIR_REACH) + 8;
 
 function chequers(road) {
   const rows = [road.finish - ALONG, road.finish - ALONG / 2, road.finish];
@@ -27,13 +25,6 @@ function chequers(road) {
     }
   }
   return [shape(ribbon(road, rows[0], rows[2], ROAD_WIDTH), '#fbf7ee'), shape(dark, '#26232b')];
-}
-
-// The gate stands across the road wherever the road points, so each piece is
-// placed at its own spot along the road's normal and stays upright there.
-function across(road, reach) {
-  const { x, y, normal, scale } = road.journey(1);
-  return { x: x + normal[0] * reach * scale, y: y + normal[1] * reach * scale, scale };
 }
 
 const standing = ({ x, y, scale }, children) => el('g', { transform: translate(x, y, scale) }, children);
@@ -73,8 +64,7 @@ function finishSign(spot) {
 }
 
 export function buildFinish(road) {
-  const left = across(road, POST);
-  const right = across(road, -POST);
+  const [left, right] = pillarSpots(road);
   return {
     line: layer(DEPTH.ground, chequers(road)),
     gate: layer(DEPTH.ground, [pillar(left, -1), pillar(right, 1), ...tape(left, right), finishSign(across(road, -POST - 48))]),

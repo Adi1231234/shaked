@@ -15,3 +15,6 @@ export function inside(points, x, y) {
   }
   return winding !== 0;
 }
+
+/** Whether two {left, right, top, bottom} boxes share any area. */
+export const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;

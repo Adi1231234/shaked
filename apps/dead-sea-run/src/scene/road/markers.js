@@ -3,13 +3,16 @@
 //
 // Each sign is a `.sign` with the day of the journey it marks (`data-day`),
 // its board in `.sign__board` and a hit area in front that is never smaller
-// than a fingertip, however far up the road the sign stands.
+// than a fingertip, however far up the road the sign stands. A sign near the
+// finish slides further from the road if a gate pillar would hide it.
 
 import { config } from '../../config.js';
 import { totalDays } from '../../journey/state.js';
+import { overlaps } from '../../lib/geometry.js';
 import { el, translate } from '../../lib/svg.js';
 import { DAY, at, dayMonth } from '../../lib/time.js';
 import { DEPTH, layer } from '../layer.js';
+import { pillarBoxes } from './gate.js';
 import { paint } from '../tint.js';
 
 export const label = (text, attrs) => el('text', { 'text-anchor': 'middle', ...attrs }, [text]);
@@ -43,11 +46,28 @@ function hitArea(lines, size) {
   return el('rect', { class: 'sign__hit', x: -w / 2, y: -(height + POST) / 2 - h / 2, width: w, height: h, fill: 'transparent' });
 }
 
-function post(road, day, side, lines, color, minScale = MIN_SCALE) {
+// How far out from the centre line a sign stands, in body units, and how far
+// it slides sideways at a time when something is in the way.
+const REACH = 56;
+const STEP = 4;
+
+function post(road, day, side, lines, color, { minScale = MIN_SCALE, blocked = [] } = {}) {
   const { x, y, normal, scale } = road.journey(day / totalDays);
   const size = Math.max(scale, minScale);
-  const reach = 56 * side * size;
-  return el('g', { class: 'sign', 'data-day': day, transform: translate(x + normal[0] * reach, y + normal[1] * reach, size) }, [
+  const { width, height } = boardSize(lines);
+  const [fx, fy] = [x + normal[0] * REACH * side * size, y + normal[1] * REACH * side * size];
+  // away from the road, level, so it keeps its height on the screen
+  const away = Math.sign(normal[0] * side) || side;
+  /** The box the sign covers when slid `dx` sideways from its spot. */
+  const box = (dx) => ({
+    left: fx + dx - (width / 2) * size,
+    right: fx + dx + (width / 2) * size,
+    top: fy - (POST + height) * size,
+    bottom: fy,
+  });
+  let dx = 0;
+  while (blocked.some((b) => overlaps(box(dx), b))) dx += away * STEP * size;
+  return el('g', { class: 'sign', 'data-day': day, transform: translate(fx + dx, fy, size) }, [
     hitArea(lines, size),
     el('g', { class: 'sign__board' }, sign(lines, color)),
   ]);
@@ -55,10 +75,11 @@ function post(road, day, side, lines, color, minScale = MIN_SCALE) {
 
 export function buildMarkers(road) {
   const start = at(config.journeyStart);
+  const blocked = pillarBoxes(road);
   const weeks = [];
   for (let d = 7; d < totalDays; d += 7) {
-    weeks.push(post(road, d, (d / 7) % 2 ? -1 : 1, [dayMonth(start + d * DAY)], '#fff8ec'));
+    weeks.push(post(road, d, (d / 7) % 2 ? -1 : 1, [dayMonth(start + d * DAY)], '#fff8ec', { blocked }));
   }
-  const first = post(road, 0, 1, ['יצאתן לדרך', dayMonth(start)], '#ffd166', 0.75);
+  const first = post(road, 0, 1, ['יצאתן לדרך', dayMonth(start)], '#ffd166', { minScale: 0.75, blocked });
   return layer(DEPTH.ground, [...weeks, first]);
 }
