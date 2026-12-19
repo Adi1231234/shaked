@@ -2,6 +2,8 @@
 // runner (a tap still cheers), five quick taps on the headline bring Chen to
 // peek, and seven training days in a row crown both runners.
 
+import { chenPeekLayers } from './peek-layers.mjs';
+
 const JOURNEY = '2027-01-10T12:00';
 const RACE_MORNING = '2027-02-05T06:00';
 
@@ -94,4 +96,5 @@ export const deadSeaEggs = async (page, url) => [
   ...(await longPress(page, url)),
   ...(await chenPeek(page, url)),
   ...(await crown(page, url)),
+  ...(await chenPeekLayers(page, url)),
 ];

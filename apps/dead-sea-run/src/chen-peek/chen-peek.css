@@ -11,7 +11,7 @@
   position: fixed;
   bottom: 0;
   left: 0;
-  z-index: 2; /* under the "רצתי היום!" button, which stays tappable */
+  z-index: 4; /* above the "רצתי היום!" button (3) and the hud; her layer ignores taps, so the button under her still works */
   width: 9.5rem;
   pointer-events: none;
   overflow: visible;
