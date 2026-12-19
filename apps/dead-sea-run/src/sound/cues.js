@@ -44,4 +44,12 @@ export const CUES = {
       noise({ from: 300, to: 2400, ms: 750, gain: 0.12, q: 1.4 });
     },
   },
+  /** A runner flips head over heels: a rush up and a bright ding at the top. */
+  flip: {
+    buzz: [10, 40, 25],
+    play() {
+      noise({ from: 400, to: 2800, ms: 380, gain: 0.1, q: 1.2 });
+      tone({ type: 'triangle', from: 1318, at: 0.42, ms: 240, gain: 0.12 });
+    },
+  },
 };

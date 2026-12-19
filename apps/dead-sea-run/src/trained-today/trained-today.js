@@ -41,7 +41,7 @@ function noteBox() {
   };
 }
 
-export function enableTrainedToday(runners, burst) {
+export function enableTrainedToday(runners, burst, onMarked = () => {}) {
   const button = element('button', 'trained-button', 'רצתי היום!');
   button.type = 'button';
   const note = noteBox();
@@ -54,6 +54,7 @@ export function enableTrainedToday(runners, burst) {
     markDone();
     feedback(fresh ? 'jingle' : 'pop');
     if (!fresh) return;
+    onMarked();
     const box = button.getBoundingClientRect();
     burst(box.left + box.width / 2, box.top, 0.9);
     dance(runners);

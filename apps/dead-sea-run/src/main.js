@@ -8,10 +8,13 @@ import './styles/landscape.css';
 import { createConfetti } from './celebration/confetti.js';
 import { celebrate } from './celebration/celebrate.js';
 import { buildChen } from './chen/chen.js';
+import { enableChenPeek } from './chen-peek/chen-peek.js';
+import { enableCrown } from './crown/crown-watch.js';
 import { renderClock, renderHud } from './hud/view.js';
 import { journeyAt } from './journey/state.js';
 import { wait } from './lib/motion.js';
 import { now } from './lib/time.js';
+import { enableLongPress } from './long-press/long-press.js';
 import { enableCheers } from './runners/cheer.js';
 import { buildRunners } from './runners/runners.js';
 import { buildScene } from './scene/index.js';
@@ -29,8 +32,12 @@ enableCheers(runners.team, confetti.burst, () => shown.phase);
 enableSkySwitch(scene);
 enableSeaFloat(scene, runners, confetti.burst, chen.seaWay);
 enableSignCards(scene);
-enableTrainedToday(runners, confetti.burst);
+const updateCrown = enableCrown(runners, confetti.burst);
+enableTrainedToday(runners, confetti.burst, () => updateCrown(1500));
+enableLongPress(runners);
+enableChenPeek(() => shown.phase);
 addMuteButton();
+updateCrown(3800); // after the morning run
 
 let shown = journeyAt(now());
 renderHud(shown);
