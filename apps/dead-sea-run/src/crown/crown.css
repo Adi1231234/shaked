@@ -1,0 +1,7 @@
+.runner__crown {
+  display: none;
+}
+
+.is-crowned .runner__crown {
+  display: inline;
+}

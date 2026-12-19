@@ -1,0 +1,56 @@
+/* Chen's visit: she stands on the bottom edge of the screen and slides in from the left. */
+
+/* the headline is tappable (the hud lets taps through to the scene) */
+.hud__kicker,
+.hud__title {
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chen-peek {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 2; /* under the "רצתי היום!" button, which stays tappable */
+  width: 9.5rem;
+  pointer-events: none;
+  overflow: visible;
+  transform: translateX(-110%) rotate(-8deg);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease);
+}
+
+
+.chen-peek.is-in {
+  transform: none;
+}
+
+.chen-peek__wave {
+  transform-origin: 12px -67px;
+  transform: rotate(-150deg);
+  animation: chen-peek-wave 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes chen-peek-wave {
+  from { transform: rotate(-135deg); }
+  to { transform: rotate(-168deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chen-peek {
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+
+  .chen-peek.is-in {
+    opacity: 1;
+  }
+
+  .chen-peek {
+    transform: none;
+  }
+
+  .chen-peek__wave {
+    animation: none;
+  }
+}

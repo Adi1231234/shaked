@@ -71,7 +71,7 @@ export const config = {
   // `photo` is a cutout of her head inside public/ (see the README); null
   // draws the face instead. `accent` colours her name tag, bib and neckline.
   runners: [
-    { id: 'zohar', name: 'זוהר', photo: 'runners/zohar.webp', ...LOOKS.braid, shoes: '#2ec4b6', accent: '#2ec4b6' },
+    { id: 'zohar', name: 'זהר', photo: 'runners/zohar.webp', ...LOOKS.braid, shoes: '#2ec4b6', accent: '#2ec4b6' },
     { id: 'shaked', name: 'שקד', photo: 'runners/shaked.webp', ...LOOKS.wavy, shoes: '#ff5d73', accent: '#ff5d73' },
   ],
 

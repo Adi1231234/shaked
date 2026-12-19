@@ -2,6 +2,7 @@
 // has loaded. Each takes the page and its URL and returns the problems found.
 
 import { config } from '../../apps/dead-sea-run/src/config.js';
+import { deadSeaEggs } from './egg-interactions.mjs';
 import { shoutsFor } from '../../apps/dead-sea-run/src/runners/words.js';
 
 /** Opens the card of one date sign and checks its words, then closes it with the X. */
@@ -62,5 +63,6 @@ export const INTERACTIONS = {
     ...(await deadSeaSigns(page, url)),
     ...(await deadSeaChen(page, url)),
     ...(await deadSeaShouts(page, url)),
+    ...(await deadSeaEggs(page, url)),
   ],
 };
