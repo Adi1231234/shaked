@@ -19,6 +19,7 @@ import { enableCheers } from './runners/cheer.js';
 import { buildRunners } from './runners/runners.js';
 import { buildScene } from './scene/index.js';
 import { enableSeaFloat } from './sea-float/sea-float.js';
+import { enableShakeSprint } from './shake-sprint/shake-sprint.js';
 import { enableSignCards } from './sign-cards/sign-cards.js';
 import { enableSkySwitch } from './sky-switch/sky-switch.js';
 import { addMuteButton } from './sound/mute.js';
@@ -36,6 +37,7 @@ const updateCrown = enableCrown(runners, confetti.burst);
 enableTrainedToday(runners, confetti.burst, () => updateCrown(1500));
 enableLongPress(runners);
 enableChenPeek(() => shown.phase);
+enableShakeSprint(runners);
 addMuteButton();
 updateCrown(3800); // after the morning run
 
