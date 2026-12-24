@@ -52,4 +52,12 @@ export const CUES = {
       tone({ type: 'triangle', from: 1318, at: 0.42, ms: 240, gain: 0.12 });
     },
   },
+  /** A shake: a quick whoosh up and a rising blip. */
+  sprint: {
+    buzz: [15, 30, 15, 30, 30],
+    play() {
+      noise({ from: 700, to: 3200, ms: 300, gain: 0.1, q: 1.2 });
+      tone({ type: 'triangle', from: 440, to: 880, ms: 180, gain: 0.1 });
+    },
+  },
 };
